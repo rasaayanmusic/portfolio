@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chirag Anand — Portfolio</title>
+<style>
+  @page { size: 297mm 210mm; margin: 0; }
+  :root{
+    --paper:#F3EDE2; --paper2:#EDE5D6; --matte:#E8DFCE;
+    --ink:#201C16; --muted:#6B6153; --accent:#96643A;
+    --line:rgba(32,28,22,.18); --line2:rgba(32,28,22,.36);
+    --sans:"Avenir Next","Avenir","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#DDD6C8;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:var(--sans);color:var(--ink)}
+  .page{width:297mm;height:210mm;background:var(--paper);padding:10mm 11mm 7mm;display:flex;flex-direction:column;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+  .page:last-child{page-break-after:auto;break-after:auto}
+  @media screen{body{padding:16px 0;display:flex;flex-direction:column;align-items:center;gap:16px}.page{box-shadow:0 12px 34px rgba(32,28,22,.18)}}
+  .inner-head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:2.4mm;border-bottom:.25mm solid var(--line);font-size:7pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .inner-head b{color:var(--ink)}
+  .sector-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10mm;margin-top:5mm;margin-bottom:4.5mm}
+  .kicker{font-size:7.5pt;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:var(--accent);margin-bottom:1.6mm}
+  h1{font-size:34pt;font-weight:700;line-height:1;letter-spacing:-.025em}
+  .sector-lede{font-size:10.5pt;line-height:1.45;color:var(--muted);max-width:92mm;text-align:right;padding-bottom:1mm}
+  .page-foot{margin-top:auto;padding-top:2.2mm;border-top:.25mm solid var(--line);display:flex;justify-content:space-between;font-size:6.8pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  figure{display:flex;flex-direction:column;min-height:0;min-width:0}
+  .matte{flex:1;min-height:0;background:var(--matte);padding:2.2mm;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .matte img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:2mm;padding-top:1.8mm;font-size:8.5pt;font-weight:700}
+  figcaption .num{font-size:6.5pt;letter-spacing:.12em;color:var(--muted)}
+  .body-area{flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:4mm}
+  .grid{display:grid;gap:4mm 5mm;min-height:0;height:100%}
+  .food-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+  .spaces-grid{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}
+  .vibes-grid{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}
+  .vibes-grid figure:last-child{grid-column:span 1}
+  .detail-grid{grid-template-columns:repeat(2,1fr);max-width:190mm;margin:0 auto;width:100%}
+  .well-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr}
+  .ev-stack{display:flex;flex-direction:column;gap:4mm}
+  .frow{display:flex;gap:4mm 5mm;flex:1;min-height:0}
+  .food1-grid{display:grid;grid-template-columns:.9fr 1.6fr;gap:4mm 5mm;height:100%;min-height:0}
+  .food1-right{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4mm 5mm;min-height:0}
+  .row{display:grid;gap:4mm 5mm;min-height:0;flex:1}
+  .ev-r1{grid-template-columns:1.18fr 1fr}
+  .ev-r2{grid-template-columns:repeat(3,1fr)}
+  /* cover */
+  .cover{padding:0;display:grid;grid-template-columns:57% 43%}
+  .cover-left{padding:14mm 11mm 9mm 13mm;display:flex;flex-direction:column;height:210mm}
+  .cover-brand{display:flex;align-items:baseline;gap:4mm;padding-bottom:3mm;border-bottom:.25mm solid var(--line)}
+  .cover-brand .nm{font-size:16pt;font-weight:700}
+  .cover-brand .sub{font-size:6.8pt;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .cover-mid{margin-top:auto;margin-bottom:auto;padding-top:6mm}
+  .cover-title{font-size:64pt;font-weight:700;line-height:.95;letter-spacing:-.035em}
+  .cover-roles{font-size:13pt;font-weight:700;margin-top:6mm}
+  .cover-lede{font-size:12.5pt;line-height:1.45;max-width:124mm;margin-top:5mm}
+  .cover-lede span{color:var(--muted)}
+  .cover-tools{font-size:10pt;color:var(--muted);margin-top:4mm}
+  .cover-tools b{color:var(--ink)}
+  .cover-index{margin-top:6mm;max-width:124mm;display:grid;grid-template-columns:1fr 1fr;column-gap:8mm}
+  .cover-index div{display:flex;align-items:baseline;gap:2.4mm;padding:1.8mm 0;border-top:.25mm solid var(--line);font-size:9pt;font-weight:700}
+  .cover-index div:nth-last-child(-n+2){border-bottom:.25mm solid var(--line)}
+  .cover-index .n{font-size:6.5pt;color:var(--accent);letter-spacing:.1em;width:5mm}
+  .cover-index .c{margin-left:auto;font-size:7pt;color:var(--muted)}
+  .cover-contact{display:flex;flex-direction:column;gap:1.2mm;padding-top:3mm;border-top:.25mm solid var(--line);font-size:7.8pt;font-weight:700}
+  .cover-contact .cc-row{display:flex;flex-wrap:wrap;gap:1mm 6mm;align-items:baseline}
+  .cover-contact .cc-sep{color:var(--muted);font-weight:600}
+  .cover-contact a{color:inherit;text-decoration:none}
+  .cover-right{background:var(--paper2);border-left:.25mm solid var(--line);padding:10mm 10mm 8mm;display:flex;flex-direction:column;height:210mm}
+  .cover-fig{flex:1;display:flex;flex-direction:column;min-height:0}
+  .cover-fig .matte{padding:2.6mm}
+  /* links */
+  .links-cols{margin-top:7.5mm;display:grid;grid-template-columns:.95fr 1.03fr 1.02fr;gap:8mm;flex:1;min-height:0}
+  .lg-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:.45mm solid var(--ink);padding-bottom:1.8mm;margin-bottom:1.4mm}
+  .lg-head h2{font-size:17pt;font-weight:700;line-height:1}
+  .lg-head span{font-size:6.2pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .link-item{display:grid;grid-template-columns:5.5mm 1fr auto 3.5mm;align-items:baseline;column-gap:1.4mm;padding:1.95mm 0;border-bottom:.2mm solid var(--line);text-decoration:none;color:var(--ink)}
+  .link-item .i{font-size:6pt;font-weight:700;color:var(--muted)}
+  .link-item .t{font-size:8.4pt;font-weight:700;line-height:1.2}
+  .link-item .m{font-size:6.5pt;font-weight:600;color:var(--muted);white-space:nowrap}
+  .link-item .a{font-size:7.4pt;color:var(--accent);text-align:right}
+  .lg-gap{height:6.4mm}
+  .links-note{margin-top:3.4mm;font-size:8pt;line-height:1.5;color:var(--muted)}
+  .links-note b{color:var(--ink)}
+  .links-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8mm;padding:3.2mm 0 0;border-top:.25mm solid var(--line2);font-size:8pt;font-weight:600;color:var(--muted)}
+  .links-bottom b{color:var(--ink)}
+  .links-bottom .lb-big{font-size:14pt;font-weight:700;color:var(--ink)}
+  /* back */
+  .back{background:var(--paper2);padding:12mm 12mm 8mm}
+  .back-top{display:flex;justify-content:space-between;align-items:baseline;border-bottom:.25mm solid var(--line);padding-bottom:3mm;font-size:7pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .back-top b{color:var(--ink)}
+  .back-main{padding-top:15mm}
+  .back h1{font-size:56pt;margin-top:2mm}
+  .back-lede{font-size:12pt;line-height:1.55;color:var(--muted);max-width:150mm;margin-top:6mm}
+  .back-email{display:inline-block;font-size:32pt;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none;border-bottom:.45mm solid var(--accent);margin-top:7mm;line-height:1.12}
+  .back-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8mm;margin-top:9mm}
+  .back-grid a{border-top:.25mm solid var(--line2);padding-top:2.4mm;text-decoration:none;color:var(--ink);display:block}
+  .back-grid dt{font-size:6.8pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .back-grid dd{font-size:11.5pt;font-weight:700;margin-top:1mm;display:flex;align-items:baseline;justify-content:space-between;gap:3mm}
+  .back-grid dd span{color:var(--accent)}
+  .back-strip{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:42mm;gap:5mm}
+  .back-strip .matte{padding:2mm}
+</style>
+</head>
+<body>
+
+<div class="page cover">
+  <div class="cover-left">
+    <div class="cover-brand"><span class="nm">Chirag Anand</span><span class="sub">Pune · Can relocate</span></div>
+    <div class="cover-mid">
+      <p class="kicker">Photography · Film · Sound</p>
+      <h1 class="cover-title">Chirag<br>Anand</h1>
+      <p class="cover-roles">Cinematographer · Photographer · Editor · DJ (RASAAYAN)</p>
+      <p class="cover-lede">Food &amp; beverage, venue spaces, vibes, events and wellness — photographed and edited for venues, brands and listings. <span>I managed content for venues. Portable setup for quick shoots; full setup for long shoots.</span></p>
+      <p class="cover-tools"><b>Tools:</b> Sony A7 V · DaVinci Resolve · Adobe suite · Ableton Suite</p>
+      <div class="cover-index"><div><span class="n">01</span><span>Food & beverage</span><span class="c">09</span></div>
+<div><span class="n">02</span><span>Venue spaces</span><span class="c">04</span></div>
+<div><span class="n">03</span><span>Vibes</span><span class="c">07</span></div>
+<div><span class="n">04</span><span>Events</span><span class="c">05</span></div>
+<div><span class="n">05</span><span>Details & products</span><span class="c">02</span></div>
+<div><span class="n">06</span><span>Wellness & movement</span><span class="c">12</span></div></div>
+    </div>
+    <div class="cover-contact">
+      <div class="cc-row"><a href="mailto:rasaayanmusic@gmail.com">rasaayanmusic@gmail.com</a><span class="cc-sep">·</span><a href="https://www.instagram.com/rasaayanmusic/">@rasaayanmusic</a><span class="cc-sep">·</span><a href="https://youtube.com/@rasaayanmusic">youtube.com/@rasaayanmusic</a></div>
+      <div class="cc-row"><a href="https://rasaayanmusic.github.io/portfolio/">rasaayanmusic.github.io/portfolio</a><span class="cc-sep">·</span><span style="color:var(--muted)">Press kit: rasaayanmusic.github.io/presskit</span></div>
+    </div>
+  </div>
+  <div class="cover-right"><figure class="cover-fig"><div class="matte"><img src="../assets/wellness-10.jpg" alt="Wellness practice — legs raised straight above the mat"></div>
+  <figcaption><span class="ttl">Legs up</span><span class="num">37</span></figcaption></figure></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Food &amp; beverage</span></div>
+  <div class="sector-head"><div><p class="kicker">Food &amp; beverage · I</p><h1>Food & beverage</h1></div>
+  <p class="sector-lede">Menus, signature serves and plating — styled and shot in natural light.</p></div>
+  <div class="body-area"><div class="food1-grid">
+    <figure><div class="matte"><img src="../assets/eat-01.jpg" alt="Dark chocolate cake with cocoa dusting on a plate"></div><figcaption><span class="ttl">Chocolate cake</span><span class="num">01</span></figcaption></figure>
+    <div class="food1-right"><figure><div class="matte"><img src="../assets/eat-02.jpg" alt="Milk being poured into a cup to make latte art"></div><figcaption><span class="ttl">Latte art</span><span class="num">02</span></figcaption></figure><figure><div class="matte"><img src="../assets/eat-03.jpg" alt="Matcha latte seen from above"></div><figcaption><span class="ttl">Matcha latte</span><span class="num">03</span></figcaption></figure><figure><div class="matte"><img src="../assets/eat-04.jpg" alt="Two iced drinks on a table with a hand reaching in"></div><figcaption><span class="ttl">Iced coffee</span><span class="num">04</span></figcaption></figure><figure><div class="matte"><img src="../assets/eat-05.jpg" alt="Flatbreads carried on wooden boards"></div><figcaption><span class="ttl">Flatbreads</span><span class="num">05</span></figcaption></figure></div>
+  </div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>02 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Food & beverage</span></div>
+  <div class="sector-head"><div><p class="kicker">Food & beverage · II</p><h1>Food & beverage</h1></div>
+  <p class="sector-lede">Menus, signature serves and plating — styled and shot in natural light.</p></div>
+  <div class="body-area ev-stack"><div class="frow"><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/eat-06.jpg" alt="Hummus bowl topped with pickled onion and herbs"></div><figcaption><span class="ttl">Hummus bowl</span><span class="num">06</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/eat-07.jpg" alt="Golden twice-baked puffs served with a dip"></div><figcaption><span class="ttl">Twice-baked puffs</span><span class="num">07</span></figcaption></figure><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/eat-08.jpg" alt="Affogato in a metal cup by a sunny window"></div><figcaption><span class="ttl">Affogato</span><span class="num">08</span></figcaption></figure><figure style="flex:0.631 1 0"><div class="matte"><img src="../assets/eat-09.jpg" alt="Wood-fired flatbread topped with cured meat and cheese"></div><figcaption><span class="ttl">Wood-fired slice</span><span class="num">09</span></figcaption></figure></div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>03 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Venue spaces</span></div>
+  <div class="sector-head"><div><p class="kicker">Venue spaces</p><h1>Venue spaces</h1></div>
+  <p class="sector-lede">Interiors, terraces and corners — calm, listing-ready frames of rooms and venues.</p></div>
+  <div class="body-area ev-stack"><div class="frow"><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/space-01.jpg" alt="Guest reading at a window table in a plant-filled cafe"></div><figcaption><span class="ttl">Corner table</span><span class="num">10</span></figcaption></figure><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/space-02.jpg" alt="Open-air balcony seating with plants and terracotta walls"></div><figcaption><span class="ttl">Balcony seating</span><span class="num">11</span></figcaption></figure><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/space-03.jpg" alt="Guests at a table beside a leafy balcony"></div><figcaption><span class="ttl">Table for two</span><span class="num">12</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/space-04.jpg" alt="Woman having lunch at a bright window table"></div><figcaption><span class="ttl">Lunch service</span><span class="num">13</span></figcaption></figure></div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>04 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Vibes</span></div>
+  <div class="sector-head"><div><p class="kicker">Vibes</p><h1>Vibes</h1></div>
+  <p class="sector-lede">Chefs, teams and guests — unposed moments in the kitchen and around the table.</p></div>
+  <div class="body-area ev-stack"><div class="frow"><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/people-01.jpg" alt="Two guests reading a menu together"></div><figcaption><span class="ttl">Reading the menu</span><span class="num">14</span></figcaption></figure><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/people-02.jpg" alt="Child holding a puppy at a table"></div><figcaption><span class="ttl">New friend</span><span class="num">15</span></figcaption></figure><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/people-03.jpg" alt="Kitchen team working at the service line"></div><figcaption><span class="ttl">Service line</span><span class="num">16</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/people-04.jpg" alt="Chef in whites plating a dish"></div><figcaption><span class="ttl">Plating</span><span class="num">17</span></figcaption></figure></div><div class="frow"><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/people-05.jpg" alt="Chef holding a clay pot in a plant-filled dining room"></div><figcaption><span class="ttl">Clay pot</span><span class="num">18</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/people-06.jpg" alt="Two chefs with a bamboo steamer"></div><figcaption><span class="ttl">Steam and pastry</span><span class="num">19</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/people-07.jpg" alt="Woman at a window table with a drink, looking out"></div><figcaption><span class="ttl">Slow afternoon</span><span class="num">20</span></figcaption></figure></div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>05 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Details & products</span></div>
+  <div class="sector-head"><div><p class="kicker">Details & products</p><h1>Details & products</h1></div>
+  <p class="sector-lede">Still-life and product frames with a soft hand — styled for packaging and brand stories.</p></div>
+  <div class="body-area ev-stack"><div class="frow"><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/detail-01.jpg" alt="Hands holding an open gift hamper of snacks"></div><figcaption><span class="ttl">Gift hamper</span><span class="num">26</span></figcaption></figure><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/detail-02.jpg" alt="Hands holding a pink flower in a dark kitchen"></div><figcaption><span class="ttl">In hand</span><span class="num">27</span></figcaption></figure></div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>06 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Events</span></div>
+  <div class="sector-head"><div><p class="kicker">Events</p><h1>Events</h1></div>
+  <p class="sector-lede">Stage, sound and dancefloor — live coverage and DJ nights shot in low light.</p></div>
+  <div class="body-area ev-stack"><div class="row ev-r1"><figure><div class="matte"><img src="../assets/live-02.jpg" alt="Two percussionists playing a live set on a warm-lit stage"></div><figcaption><span class="ttl">Live percussion</span><span class="num">21</span></figcaption></figure><figure><div class="matte"><img src="../assets/live-05.jpg" alt="Couple dancing in a crowd under pink stage light"></div><figcaption><span class="ttl">Dancefloor</span><span class="num">22</span></figcaption></figure></div><div class="row ev-r2"><figure><div class="matte"><img src="../assets/live-01.jpg" alt="Singer performing under stage lights"></div><figcaption><span class="ttl">Live vocal</span><span class="num">23</span></figcaption></figure><figure><div class="matte"><img src="../assets/live-03.jpg" alt="DJ at the decks in black and white, backlit by stage haze"></div><figcaption><span class="ttl">Late set</span><span class="num">24</span></figcaption></figure><figure><div class="matte"><img src="../assets/live-04.jpg" alt="Percussionist playing under coloured stage lights"></div><figcaption><span class="ttl">Hands on the drum</span><span class="num">25</span></figcaption></figure></div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>07 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Wellness & movement</span></div>
+  <div class="sector-head"><div><p class="kicker">Wellness & movement · I</p><h1>Wellness & movement</h1></div>
+  <p class="sector-lede">Stillness, breath and slow practice — a full session in natural light, plus a short vertical film.</p></div>
+  <div class="body-area ev-stack"><div class="frow"><figure style="flex:0.666 1 0"><div class="matte"><img src="../assets/wellness-01.jpg" alt="Yoga practice — low lunge on a mat"></div><figcaption><span class="ttl">Low lunge</span><span class="num">28</span></figcaption></figure><figure style="flex:0.666 1 0"><div class="matte"><img src="../assets/wellness-02.jpg" alt="Yoga practice — standing side stretch under a canopy"></div><figcaption><span class="ttl">Standing stretch</span><span class="num">29</span></figcaption></figure><figure style="flex:1.779 1 0"><div class="matte"><img src="../assets/wellness-03.jpg" alt="Yoga practice — deep seated fold in a bright courtyard"></div><figcaption><span class="ttl">Seated fold</span><span class="num">30</span></figcaption></figure></div><div class="frow"><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/wellness-04.jpg" alt="Hands resting on a yoga mat, close detail"></div><figcaption><span class="ttl">Hands on the mat</span><span class="num">31</span></figcaption></figure><figure style="flex:1.5 1 0"><div class="matte"><img src="../assets/wellness-05.jpg" alt="Yoga practice — wide-legged side reach beside a wood wall"></div><figcaption><span class="ttl">Side reach</span><span class="num">32</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/wellness-06.jpg" alt="Yoga practice — seated forward fold against a dark wood wall"></div><figcaption><span class="ttl">Quiet fold</span><span class="num">33</span></figcaption></figure></div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>08 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Wellness & movement</span></div>
+  <div class="sector-head"><div><p class="kicker">Wellness & movement · II — short film at rasaayanmusic.github.io/portfolio</p><h1>Wellness & movement</h1></div>
+  <p class="sector-lede">Stillness, breath and slow practice — a full session in natural light, plus a short vertical film.</p></div>
+  <div class="body-area ev-stack"><div class="frow"><figure style="flex:1.5 1 0"><div class="matte"><img src="../assets/wellness-07.jpg" alt="Yoga practice — standing with arms raised and face lifted"></div><figcaption><span class="ttl">Arms open</span><span class="num">34</span></figcaption></figure><figure style="flex:1.778 1 0"><div class="matte"><img src="../assets/wellness-08.jpg" alt="Yoga practice — shoulder stand in black and white"></div><figcaption><span class="ttl">Inversion</span><span class="num">35</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/wellness-09.jpg" alt="Yoga practice — seated spinal twist on a rug"></div><figcaption><span class="ttl">Seated twist</span><span class="num">36</span></figcaption></figure></div><div class="frow"><figure style="flex:0.667 1 0"><div class="matte"><img src="../assets/wellness-10.jpg" alt="Yoga practice — legs raised straight above the mat"></div><figcaption><span class="ttl">Legs up</span><span class="num">37</span></figcaption></figure><figure style="flex:1.778 1 0"><div class="matte"><img src="../assets/wellness-11.jpg" alt="Yoga practice — standing forward fold in a bright courtyard"></div><figcaption><span class="ttl">Forward fold</span><span class="num">38</span></figcaption></figure><figure style="flex:0.8 1 0"><div class="matte"><img src="../assets/wellness-12.jpg" alt="Yoga practice — seated side stretch beneath a wall relief"></div><figcaption><span class="ttl">Side seat</span><span class="num">39</span></figcaption></figure></div></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>09 / 11</span></div>
+</div>
+<div class="page">
+  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Watch &amp; listen</span></div>
+  <div class="sector-head" style="margin-bottom:1mm"><div><p class="kicker">Playable links</p><h1>Watch &amp; listen</h1></div>
+  <p class="sector-lede">Every title below is a live link. Tap or click to open the original post in a new tab.</p></div>
+  <div class="links-cols">
+    <div><div class="lg-head"><h2>Events &amp; stage</h2><span>08 links</span></div><a class="link-item" href="https://www.instagram.com/haustheview/p/DG2xBWjtC2G/"><span class="i">01</span><span class="t">Festival closing set</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/haustheview/p/DG0qvxWS_44/"><span class="i">02</span><span class="t">Festival room footage</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/reel/DVJq6x2Ex3S/"><span class="i">03</span><span class="t">Live wedding reel</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/haustheview/p/DgXi0ZoCDfT/"><span class="i">04</span><span class="t">Live percussion at a festival</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/haustheview/p/Da8TKjziEbr/"><span class="i">05</span><span class="t">Party reel · night one</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/haustheview/p/Da8R-ahCIah/"><span class="i">06</span><span class="t">Party reel · night two</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/sage.spins/p/DcDxKt5DDMx/"><span class="i">07</span><span class="t">Cookout reel · first cut</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/savepuri__/p/DcJe9rFk4Z7/"><span class="i">08</span><span class="t">Cookout reel · recap</span><span class="m"></span><span class="a">↗</span></a>
+      <div class="lg-gap"></div><div class="lg-head"><h2>Music &amp; mixes</h2><span>01 link</span></div><a class="link-item" href="https://youtu.be/F3qW_3f3S7E"><span class="i">33</span><span class="t">Progressive set</span><span class="m">YouTube</span><span class="a">↗</span></a>
+      <p class="links-note">More on Instagram <b>@rasaayanmusic</b><br>Press kit: <b>rasaayanmusic.github.io/presskit</b></p></div>
+    <div><div class="lg-head"><h2>Food, drink &amp; venues</h2><span>24 links</span></div><a class="link-item" href="https://www.instagram.com/cafelento.in/p/Dg4BiroiAYW/"><span class="i">09</span><span class="t">Cocktail reel</span><span class="m">Dec 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/p/Dg7NTbjCBcM/"><span class="i">10</span><span class="t">Chocolate cake reel</span><span class="m">Dec 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/p/DgeweNHCOix/"><span class="i">11</span><span class="t">Coffee ritual reel</span><span class="m">Dec 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/reel/Dfi8blhxij_/"><span class="i">12</span><span class="t">Morning café reel</span><span class="m">Nov 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/reel/DfWrtbUz-wX/"><span class="i">13</span><span class="t">Dessert reel</span><span class="m">Nov 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/p/DfOZMf7CBQH/"><span class="i">14</span><span class="t">Café moments</span><span class="m">Nov 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/reel/DfKKuIcznrD/"><span class="i">15</span><span class="t">Gift box reel</span><span class="m">Oct 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/p/De6bynCuE42/"><span class="i">16</span><span class="t">Gift box feature</span><span class="m">Oct 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/cafelento.in/reel/DdoRQtgTvRl/"><span class="i">17</span><span class="t">Coffee pour reel</span><span class="m">Sep 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/reel/DfG1bDfAlDi/"><span class="i">18</span><span class="t">Dining by day reel</span><span class="m">Oct 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/DfCo93fCI6D/"><span class="i">19</span><span class="t">Menu highlights</span><span class="m">Oct 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/DePIq3RiGVq/"><span class="i">20</span><span class="t">Sushi night</span><span class="m">Oct 2026</span><span class="a">↗</span></a></div>
+    <div><div class="lg-head"><h2 style="visibility:hidden">Food</h2><span></span></div><a class="link-item" href="https://www.instagram.com/tsuki_pune/reel/DeMXSdFo2c1/"><span class="i">21</span><span class="t">Day to night reel</span><span class="m">Oct 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/Dd6KT0kCHtp/"><span class="i">22</span><span class="t">Signature cocktail</span><span class="m">Sep 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/DdbgSc9iF_e/"><span class="i">23</span><span class="t">Guest favourites</span><span class="m">Sep 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/DcNh-XADyiW/"><span class="i">24</span><span class="t">Mocktail menu · one</span><span class="m">Aug 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/DcL9YdD9ho/"><span class="i">25</span><span class="t">Mocktail menu · two</span><span class="m">Aug 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/DZhh8FRj8d9/"><span class="i">26</span><span class="t">Menu glossary · one</span><span class="m">Jun 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/tsuki_pune/p/DYJ8E54iNCM/"><span class="i">27</span><span class="t">Menu glossary · two</span><span class="m">May 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/icex.india/reel/DerQnCoMJrk/"><span class="i">28</span><span class="t">Ice craft reel</span><span class="m">Oct 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/icex.india/reel/Ddvc6WyMsYS/"><span class="i">29</span><span class="t">Water to diamond reel</span><span class="m">Sep 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/yana_nath/reel/DeeN--RBZKp/"><span class="i">30</span><span class="t">Food shoot reel</span><span class="m"></span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/waxonwaxoff.in/reel/DgugrKYoBCJ/"><span class="i">31</span><span class="t">Salon reel</span><span class="m">Dec 2026</span><span class="a">↗</span></a><a class="link-item" href="https://www.instagram.com/yana_nath/p/Dd8dgOJDKsA/"><span class="i">32</span><span class="t">Bakery shoot</span><span class="m">Oct 2026</span><span class="a">↗</span></a></div>
+  </div>
+  <div class="links-bottom"><span class="lb-big">Full archive — <b>rasaayanmusic.github.io/portfolio</b></span><span>33 links · Instagram &amp; YouTube · updated Dec 2026</span></div>
+  <div class="page-foot" style="border-top:none;padding-top:4.5mm"><span>Photography · Film · Content</span><span>11 / 11</span></div>
+</div>
+<div class="page back">
+  <div class="back-top"><span><b>Chirag Anand</b> — Portfolio</span><span>Photography · Film · Content</span></div>
+  <div class="back-main">
+    <p class="kicker">Contact</p><h1>Work with me</h1>
+    <p class="back-lede">Cinematographer · Photographer · Editor · DJ (RASAAYAN)<br>Sony A7 V · DaVinci Resolve · Adobe suite · Ableton Suite<br>Portable setup for quick shoots; full setup for long shoots. Pune-based, can relocate.</p>
+    <a class="back-email" href="mailto:rasaayanmusic@gmail.com">rasaayanmusic@gmail.com</a>
+    <div class="back-grid">
+      <a href="https://www.instagram.com/rasaayanmusic/"><dt>Instagram</dt><dd>@rasaayanmusic <span>↗</span></dd></a>
+      <a href="https://youtube.com/@rasaayanmusic"><dt>YouTube</dt><dd>@rasaayanmusic <span>↗</span></dd></a>
+      <a href="https://rasaayanmusic.github.io/portfolio/"><dt>Portfolio &amp; press kit</dt><dd>rasaayanmusic.github.io <span>↗</span></dd></a>
+    </div>
+  </div>
+  <div class="back-strip"><figure><div class="matte"><img src="../assets/wellness-03.jpg" alt="Yoga practice — deep seated fold in a bright courtyard"></div><figcaption><span class="ttl">Seated fold</span><span class="num">30</span></figcaption></figure><figure><div class="matte"><img src="../assets/eat-03.jpg" alt="Matcha latte seen from above"></div><figcaption><span class="ttl">Matcha latte</span><span class="num">03</span></figcaption></figure><figure><div class="matte"><img src="../assets/live-02.jpg" alt="Two percussionists playing a live set on a warm-lit stage"></div><figcaption><span class="ttl">Live percussion</span><span class="num">21</span></figcaption></figure></div>
+  <div class="page-foot" style="margin-top:5mm"><span>© 2026 Chirag Anand · RASAAYAN</span><span>11 / 11</span></div>
+</div>
+</body>
+</html>

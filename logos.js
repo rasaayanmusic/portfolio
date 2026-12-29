@@ -167,5 +167,103 @@ window.LOGOS = [
   "group": "alcohol",
   "tone": "dark",
   "ratio": 1.456
+ },
+ {
+  "file": "boilerroom.svg",
+  "brand": "Boiler Room",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "redbull.svg",
+  "brand": "Red Bull",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.724
+ },
+ {
+  "file": "diageo.svg",
+  "brand": "Diageo",
+  "group": "alcohol",
+  "tone": "light",
+  "ratio": 1.914
+ },
+ {
+  "file": "glenfiddich.svg",
+  "brand": "Glenfiddich",
+  "group": "alcohol",
+  "tone": "dark",
+  "ratio": 4.705
+ },
+ {
+  "file": "lemon-tree.png",
+  "brand": "Lemon Tree Hotels",
+  "group": "venues",
+  "tone": "dark",
+  "ratio": 1.791
+ },
+ {
+  "file": "vault.jpg",
+  "brand": "Vault Pune",
+  "group": "venues",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "soy-como-soy.jpg",
+  "brand": "Soy Como Soy",
+  "group": "venues",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "swig.jpg",
+  "brand": "Swig - Koregaon Park",
+  "group": "venues",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "maushi.jpg",
+  "brand": "Maushi",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "dissco.jpg",
+  "brand": "Dissco Club",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "krunk.jpg",
+  "brand": "KRUNK",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "room-xi.jpg",
+  "brand": "Room XI",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "brunch-park.jpg",
+  "brand": "Brunch Park",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "elle-gourmet.jpg",
+  "brand": "ELLE Gourmet India",
+  "group": "media",
+  "tone": "dark",
+  "ratio": 1.0
  }
 ];

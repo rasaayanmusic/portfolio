@@ -61,6 +61,17 @@
   .hi-num{font-size:12px;letter-spacing:.1em;color:var(--accent);width:26px;flex:none}
   .hi-count{margin-left:auto;font-size:13px;color:var(--muted)}
 
+
+  /* selected work with — safe name-drop strip */
+  .name-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper2);padding:26px 0 24px;margin-top:clamp(40px,5vw,64px)}
+  .ns-names{font-size:clamp(19px,2.3vw,27px);font-weight:700;line-height:1.45;letter-spacing:-.01em;margin-top:10px;max-width:1040px}
+  .ns-names .sep{color:var(--accent);font-weight:400}
+  .ns-names .role{font-size:.62em;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .ns-clients{font-size:16px;color:var(--muted);margin-top:12px}
+  .ns-clients b{color:var(--ink)}
+  .ns-link{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--accent)}
+  .ns-link:hover{color:var(--accent)}
+
   /* overview + justified photo rows (whole photo, never cropped, flush rows) */
   #overview{padding:clamp(44px,6vw,76px) 0 0;scroll-margin-top:84px}
   .ov-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1.5px solid var(--ink)}
@@ -319,11 +330,25 @@
             <a class="hl" href="#overview">All 235 frames in one scroll →</a>
             <a href="duo.html">Sound &amp; yoga — the duo →</a>
             <a href="logos.html">Brands &amp; logos →</a>
+            <a href="lemon-tree.html">Lemon Tree — book →</a>
             <a href="style.html">Modeling &amp; style →</a>
           </div>
         </div>
         <nav class="hero-index" id="hero-index" aria-label="Portfolio sections"></nav>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ============ SELECTED WORK WITH (safe name-drops only) ============ -->
+  <section class="name-strip" aria-label="Selected work with">
+    <div class="wrap">
+      <p class="kicker">Selected work with</p>
+      <p class="ns-names">
+        Calm Chor <span class="role">— opened for (twice)</span><span class="sep"> · </span>Midival Punditz <span class="role">— shot live</span><span class="sep"> · </span>Karsh Kale <span class="role">— shot live</span><span class="sep"> · </span>Kiss Nuka <span class="role">— covered live</span><span class="sep"> · </span>Maushi <span class="role">— footage credit</span><span class="sep"> · </span>Boiler Room Pune <span class="role">— coverage</span>
+      </p>
+      <p class="ns-clients">Current clients: <b>The Daily All Day</b> · <b>Tsuki</b> · <b>Cafe Lento</b> · <b>ICEX</b> · <b>Lemon Tree Hotels</b> (property shoot, see the book)</p>
+      <a class="ns-link" href="artists.html">Full artists &amp; brands list with proof links →</a>
     </div>
   </section>
 

@@ -90,6 +90,47 @@
   .film-specs dt{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
   .film-specs dd{font-size:17px;font-weight:700;margin-top:2px}
 
+
+  /* reposts — venue-wise cards + in-page viewer + review mode */
+  #reposts{scroll-margin-top:72px;padding:clamp(68px,8vw,104px) 0 clamp(20px,3vw,40px)}
+  .rp-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rp-btn{appearance:none;background:none;border:1px solid var(--line2);padding:9px 16px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
+  .rp-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .rp-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .rp-count{font-size:15px;font-weight:700;color:var(--muted)}
+  .rp-group{margin-top:clamp(38px,5vw,56px)}
+  .rp-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+  .rp-group-head h3{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;line-height:1;letter-spacing:-.015em}
+  .rp-group-head span{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .rp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+  .rp-card{background:var(--paper2);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+  .rp-card.removed{opacity:.45}
+  .rp-card.removed .rp-title{text-decoration:line-through}
+  .rp-kind{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+  .rp-title{font-size:17px;font-weight:700;line-height:1.3}
+  .rp-meta{font-size:13px;color:var(--muted);font-weight:600}
+  .rp-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+  .rp-watch{appearance:none;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:8px 14px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
+  .rp-watch:hover{background:var(--accent);border-color:var(--accent)}
+  .rp-keep,.rp-remove{display:none;appearance:none;background:none;border:1px solid var(--line2);padding:8px 12px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
+  body.reviewing .rp-keep,body.reviewing .rp-remove{display:inline-block}
+  .rp-keep.sel{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .rp-remove.sel{background:#8A3B2E;color:#fff;border-color:#8A3B2E}
+  .rp-card.hidecard{display:none}
+  .rp-viewer{position:fixed;inset:0;z-index:120;background:rgba(32,28,22,.94);display:none;flex-direction:column;align-items:center;padding:20px var(--gutter) 28px;overflow-y:auto}
+  .rp-viewer.open{display:flex}
+  .rpv-bar{width:100%;max-width:520px;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--paper);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding-bottom:12px}
+  .rpv-bar button{appearance:none;background:none;border:0;color:var(--paper);font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:6px 0}
+  .rpv-bar button:hover{color:#E5B98A}
+  .rpv-frame{background:#fff;width:min(100%,460px);min-height:560px;display:flex;align-items:center;justify-content:center}
+  .rpv-frame iframe{width:100%;height:min(640px,calc(100vh - 280px));min-height:420px;border:0;display:block}
+  .rpv-note{color:#CFC4B0;font-size:14px;margin-top:14px;text-align:center;max-width:460px;line-height:1.5}
+  .rpv-open{display:inline-block;margin-top:14px;background:var(--accent);color:var(--paper);text-decoration:none;font-weight:700;font-size:15px;padding:12px 20px}
+  .rpv-open:hover{background:#7d5329}
+  @media(max-width:1080px){.rp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:820px){.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:480px){.rpv-frame iframe{height:560px}}
+
   /* links */
   #links{scroll-margin-top:72px;padding:clamp(68px,8vw,104px) 0 clamp(60px,7vw,92px)}
   .links-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end;margin-top:18px}
@@ -112,6 +153,49 @@
   .l-arrow{font-size:16px;color:var(--accent)}
   .links-foot{margin-top:34px;font-size:17px;color:var(--muted)}
   .links-foot a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--accent)}
+
+  /* watch cards — tap opens the in-portfolio viewer, no new tab */
+  .watch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+  .watch-card{position:relative;text-align:left;background:var(--matte);border:0;padding:20px 20px 18px;cursor:pointer;font-family:var(--sans);color:var(--ink);display:flex;flex-direction:column;gap:10px;min-height:132px;transition:background .2s ease}
+  .watch-card:hover{background:#E0D3BA}
+  .watch-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wc-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .wc-num{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+  .wc-meta{font-size:12px;font-weight:600;color:var(--muted)}
+  .wc-title{font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+  .wc-open{margin-top:auto;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .wc-ext{position:absolute;top:14px;right:14px;font-size:15px;color:var(--accent);text-decoration:none;line-height:1;padding:4px}
+  .wc-ext:hover{color:var(--ink)}
+
+  /* in-portfolio viewer */
+  .viewer{position:fixed;inset:0;z-index:120;background:var(--paper);display:none;grid-template-rows:auto 1fr;padding:0 var(--gutter) 24px}
+  .viewer.open{display:grid}
+  .vw-bar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 0 14px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .vw-count{flex:none}
+  .vw-title{color:var(--ink);text-transform:none;letter-spacing:0;font-size:17px;text-align:center}
+  .vw-close{appearance:none;background:none;border:0;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;padding:6px 0;flex:none;color:var(--ink)}
+  .vw-close:hover{color:var(--accent)}
+  .vw-close:focus-visible,.vw-nav:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .vw-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0}
+  .vw-frame{background:var(--matte);padding:10px;box-shadow:0 24px 60px rgba(32,28,22,.16)}
+  .vw-frame iframe{display:block;border:0;background:#fff;width:min(88vw,540px);height:min(74vh,720px)}
+  .vw-frame.wide iframe{width:min(92vw,860px);height:min(62vh,500px);background:#000}
+  .vw-frame video{display:block;width:min(88vw,420px);max-height:74vh;background:#000}
+  .vw-fallback{font-size:15px;color:var(--muted);text-align:center}
+  .vw-fallback a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--accent)}
+  .vw-nav{appearance:none;background:rgba(243,237,226,.9);border:1px solid var(--line2);width:50px;height:50px;font-size:22px;line-height:1;color:var(--ink);cursor:pointer;position:fixed;top:50%;transform:translateY(-50%)}
+  .vw-nav:hover{background:var(--ink);color:var(--paper)}
+  .vw-prev{left:clamp(10px,2vw,34px)} .vw-next{right:clamp(10px,2vw,34px)}
+  @media(max-width:1080px){.watch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){
+    .watch-grid{grid-template-columns:1fr}
+    .watch-card{min-height:0}
+    .vw-frame iframe{width:calc(100vw - 72px);height:70vh}
+    .vw-frame.wide iframe{width:calc(100vw - 72px);height:52vw}
+    .vw-frame video{width:calc(100vw - 72px)}
+    .vw-nav{width:42px;height:42px;font-size:18px;top:auto;bottom:16px;transform:none}
+    .vw-prev{left:18px}.vw-next{right:18px}
+  }
 
   /* contact */
   #contact{scroll-margin-top:72px;border-top:1px solid var(--line2);padding:clamp(68px,8vw,100px) 0 0}
@@ -252,13 +336,33 @@
     </div>
   </section>
 
+
+  <!-- ============ REPOSTS (venue-wise, reviewable) ============ -->
+  <section id="reposts">
+    <div class="wrap">
+      <p class="kicker">Posts &amp; reposts</p>
+      <div class="links-intro">
+        <h2 class="sec-h">Watch <span>here</span></h2>
+        <p>Work posted by venues and clients, grouped venue-wise. Tap Watch — the post plays inside this portfolio. No leaving, no hunting.</p>
+      </div>
+      <div class="rp-tools">
+        <button class="rp-btn" type="button" id="rp-review" aria-pressed="false">Review mode</button>
+        <button class="rp-btn" type="button" id="rp-hide" aria-pressed="false">Hide removed</button>
+        <button class="rp-btn" type="button" id="rp-export">Download kept list</button>
+        <span class="rp-count" id="rp-count"></span>
+      </div>
+      <div id="rp-groups"></div>
+      <noscript><p style="padding:30px 0">The repost browser needs JavaScript. Direct links are in the Watch &amp; listen section below.</p></noscript>
+    </div>
+  </section>
+
   <!-- ============ LINKS ============ -->
   <section id="links">
     <div class="wrap">
       <p class="kicker">Playable links</p>
       <div class="links-intro">
         <h2 class="sec-h">Watch &amp; <span>listen</span></h2>
-        <p>Live coverage, client posts and mixes. Every title opens the original post in a new tab.</p>
+        <p>Live coverage, client posts and mixes. Tap any card — the video plays here, no new tab. Use ← → to browse.</p>
       </div>
       <div id="link-groups"></div>
       <p class="links-foot">More on Instagram <a href="https://www.instagram.com/rasaayanmusic/" target="_blank" rel="noopener">@rasaayanmusic ↗</a></p>
@@ -298,6 +402,21 @@
 
 </main>
 
+<!-- ============ IN-PORTFOLIO VIEWER (plays post inside this page) ============ -->
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Video viewer" aria-hidden="true">
+  <div class="vw-bar">
+    <span class="vw-count" id="vw-count"></span>
+    <span class="vw-title" id="vw-title"></span>
+    <button class="vw-close" type="button" id="vw-close">Close ×</button>
+  </div>
+  <div class="vw-stage" id="vw-stage">
+    <div class="vw-frame" id="vw-frame"></div>
+    <p class="vw-fallback" id="vw-fallback"></p>
+  </div>
+  <button class="vw-nav vw-prev" type="button" id="vw-prev" aria-label="Previous video">←</button>
+  <button class="vw-nav vw-next" type="button" id="vw-next" aria-label="Next video">→</button>
+</div>
+
 <!-- ============ LIGHTBOX ============ -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
   <div class="lb-bar">
@@ -312,7 +431,23 @@
   <button class="lb-nav lb-next" type="button" id="lb-next" aria-label="Next photograph">→</button>
 </div>
 
+
+<!-- ============ REPOST VIEWER ============ -->
+<div class="rp-viewer" id="rp-viewer" role="dialog" aria-modal="true" aria-label="Post viewer" aria-hidden="true">
+  <div class="rpv-bar">
+    <button type="button" id="rpv-prev">← Prev</button>
+    <span id="rpv-count"></span>
+    <button type="button" id="rpv-close">Close ×</button>
+    <button type="button" id="rpv-next">Next →</button>
+  </div>
+  <div class="rpv-frame"><iframe id="rpv-iframe" title="Instagram post" loading="lazy" allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
+  <p class="rpv-note" id="rpv-title"></p>
+  <p class="rpv-note">Some posts only open on Instagram (private or removed). The button below always works.</p>
+  <a class="rpv-open" id="rpv-open" href="#" target="_blank" rel="noopener">Open on Instagram ↗</a>
+</div>
+
 <script src="photos.js"></script>
+<script src="reposts.js"></script>
 <script>
 (function () {
   "use strict";
@@ -392,13 +527,93 @@
     sectionsEl.appendChild(sec);
   });
 
-  /* links */
+  /* watch cards + in-portfolio viewer.
+     Hybrid: if a link has its own clip file (`video:` in photos.js) it plays
+     from this site; otherwise Instagram/YouTube's official embed plays inside
+     the viewer. Either way the client never leaves the portfolio. */
   var GROUPS = [
-    { id: "live",  title: "Events & stage",        cols: 2 },
-    { id: "food",  title: "Food, drink & venues",  cols: 3 },
-    { id: "music", title: "Music & mixes",         cols: 1 }
+    { id: "live",  title: "Events & stage" },
+    { id: "food",  title: "Food, drink & venues" },
+    { id: "music", title: "Music & mixes" }
   ];
   var linkGroupsEl = document.getElementById("link-groups");
+  var vw = document.getElementById("viewer");
+  var vwFrame = document.getElementById("vw-frame");
+  var vwTitle = document.getElementById("vw-title");
+  var vwCount = document.getElementById("vw-count");
+  var vwFallback = document.getElementById("vw-fallback");
+  var vwIndex = -1;
+  var vwLastFocus = null;
+
+  function embedSrc(url) {
+    var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
+    if (yt) return { src: "https://www.youtube-nocookie.com/embed/" + yt[1], wide: true };
+    var ig = url.match(/instagram\.com\/(p|reel|reels)\/([\w-]+)/);
+    if (ig) return { src: "https://www.instagram.com/" + ig[1] + "/" + ig[2] + "/embed/captioned/", wide: false };
+    return null;
+  }
+
+  function renderViewer() {
+    if (vwIndex < 0) return;
+    var l = DATA.links[vwIndex];
+    vwFrame.innerHTML = "";
+    vwFrame.className = "vw-frame";
+    if (l.video) {
+      var v = document.createElement("video");
+      v.src = l.video; v.controls = true; v.playsInline = true; v.autoplay = true;
+      vwFrame.appendChild(v);
+    } else {
+      var e = embedSrc(l.url);
+      if (e) {
+        if (e.wide) vwFrame.classList.add("wide");
+        var f = document.createElement("iframe");
+        f.src = e.src;
+        f.title = l.title;
+        f.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+        f.setAttribute("allowfullscreen", "");
+        f.loading = "lazy";
+        vwFrame.appendChild(f);
+      }
+    }
+    vwTitle.textContent = l.title;
+    vwCount.textContent = pad(vwIndex + 1) + " / " + pad(DATA.links.length);
+    vwFallback.innerHTML = 'Post not loading? <a href="' + l.url + '" target="_blank" rel="noopener noreferrer">Open the original post ↗</a>';
+  }
+  function openViewer(i) {
+    vwIndex = i;
+    vwLastFocus = document.activeElement;
+    renderViewer();
+    vw.classList.add("open");
+    vw.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("vw-close").focus();
+  }
+  function closeViewer() {
+    vwIndex = -1;
+    vwFrame.innerHTML = "";
+    vw.classList.remove("open");
+    vw.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    if (vwLastFocus && vwLastFocus.focus) vwLastFocus.focus();
+  }
+  function stepViewer(dir) {
+    if (vwIndex < 0 || !DATA.links.length) return;
+    vwIndex = (vwIndex + dir + DATA.links.length) % DATA.links.length;
+    renderViewer();
+  }
+  document.getElementById("vw-close").addEventListener("click", closeViewer);
+  document.getElementById("vw-prev").addEventListener("click", function (e) { e.stopPropagation(); stepViewer(-1); });
+  document.getElementById("vw-next").addEventListener("click", function (e) { e.stopPropagation(); stepViewer(1); });
+  vw.addEventListener("click", function (e) {
+    if (e.target === vw || e.target.id === "vw-stage") closeViewer();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (vwIndex < 0) return;
+    if (e.key === "Escape") closeViewer();
+    else if (e.key === "ArrowLeft") stepViewer(-1);
+    else if (e.key === "ArrowRight") stepViewer(1);
+  });
+
   var linkCounter = 0;
   GROUPS.forEach(function (g) {
     var items = DATA.links.filter(function (l) { return l.group === g.id; });
@@ -407,25 +622,32 @@
     wrap.className = "link-group";
     var head = document.createElement("div");
     head.className = "group-head";
-    head.innerHTML = "<h3>" + g.title + "</h3><span>" + pad(items.length) + " links</span>";
+    head.innerHTML = "<h3>" + g.title + "</h3><span>" + pad(items.length) + " to watch</span>";
     wrap.appendChild(head);
-    var list = document.createElement("div");
-    list.className = "link-list" + (g.cols === 3 ? " cols-3" : (g.cols === 1 ? " cols-1" : ""));
+    var grid = document.createElement("div");
+    grid.className = "watch-grid";
     items.forEach(function (l) {
+      var idx = DATA.links.indexOf(l);
       linkCounter += 1;
-      var a = document.createElement("a");
-      a.className = "link-row";
-      a.href = l.url;
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
-      a.innerHTML =
-        '<span class="l-idx">' + pad(linkCounter) + '</span>' +
-        '<span class="l-title">' + l.title + '</span>' +
-        '<span class="l-meta">' + (l.meta || "") + '</span>' +
-        '<span class="l-arrow" aria-hidden="true">↗</span>';
-      list.appendChild(a);
+      var card = document.createElement("div");
+      card.className = "watch-card";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-label", "Watch here: " + l.title);
+      card.innerHTML =
+        '<a class="wc-ext" href="' + l.url + '" target="_blank" rel="noopener noreferrer" title="Open original post" aria-label="Open original post in new tab">↗</a>' +
+        '<span class="wc-top"><span class="wc-num">' + pad(idx + 1) + '</span><span class="wc-meta">' + (l.meta || "") + '</span></span>' +
+        '<span class="wc-title">' + l.title + '</span>' +
+        '<span class="wc-open">▶ Watch here</span>';
+      card.addEventListener("click", function () { openViewer(idx); });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openViewer(idx); }
+      });
+      var ext = card.querySelector(".wc-ext");
+      ext.addEventListener("click", function (e) { e.stopPropagation(); });
+      grid.appendChild(card);
     });
-    wrap.appendChild(list);
+    wrap.appendChild(grid);
     linkGroupsEl.appendChild(wrap);
   });
 
@@ -503,6 +725,132 @@
     else if (e.key === "ArrowLeft") stepLightbox(-1);
     else if (e.key === "ArrowRight") stepLightbox(1);
   });
+
+  /* ---------- reposts: venue-wise cards, in-page viewer, review mode ---------- */
+  var RP = window.REPOSTS || [];
+  var rpFlat = [];
+  RP.forEach(function (g) { g.items.forEach(function (it) { it.venue = g.venue; rpFlat.push(it); }); });
+  var LS_KEY = "portfolio-repost-hidden-v1";
+  var hidden = {};
+  try { hidden = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { hidden = {}; }
+  var rpGroupsEl = document.getElementById("rp-groups");
+  var rpCountEl = document.getElementById("rp-count");
+  var hideRemoved = false;
+
+  function rpSave() { try { localStorage.setItem(LS_KEY, JSON.stringify(hidden)); } catch (e) {} }
+  function rpKeptCount() { return rpFlat.filter(function (i) { return !hidden[i.code]; }).length; }
+  function rpRefreshCount() { rpCountEl.textContent = "Keeping " + rpKeptCount() + " of " + rpFlat.length + " posts"; }
+
+  RP.forEach(function (g) {
+    var wrap = document.createElement("div");
+    wrap.className = "rp-group";
+    wrap.innerHTML = '<div class="rp-group-head"><h3>' + g.venue + '</h3><span>' + pad(g.items.length) + ' posts</span></div>';
+    var grid = document.createElement("div");
+    grid.className = "rp-grid";
+    g.items.forEach(function (it) {
+      var idx = rpFlat.indexOf(it);
+      var card = document.createElement("div");
+      card.className = "rp-card" + (hidden[it.code] ? " removed" : "");
+      card.setAttribute("data-code", it.code);
+      card.innerHTML =
+        '<span class="rp-kind">' + (it.kind === "reel" ? "Reel" : "Post") + (it.already ? " · in portfolio" : "") + '</span>' +
+        '<span class="rp-title">' + it.title + '</span>' +
+        '<span class="rp-meta">' + (it.meta || "") + '</span>' +
+        '<div class="rp-actions">' +
+          '<button class="rp-watch" type="button">Watch here</button>' +
+          '<button class="rp-keep' + (!hidden[it.code] ? " sel" : "") + '" type="button">Keep ✓</button>' +
+          '<button class="rp-remove' + (hidden[it.code] ? " sel" : "") + '" type="button">Remove ✕</button>' +
+        '</div>';
+      card.querySelector(".rp-watch").addEventListener("click", function () { openViewer(idx); });
+      card.querySelector(".rp-keep").addEventListener("click", function () { delete hidden[it.code]; rpSave(); syncCard(card, it); rpRefreshCount(); });
+      card.querySelector(".rp-remove").addEventListener("click", function () { hidden[it.code] = true; rpSave(); syncCard(card, it); rpRefreshCount(); });
+      grid.appendChild(card);
+    });
+    wrap.appendChild(grid);
+    rpGroupsEl.appendChild(wrap);
+  });
+
+  function syncCard(card, it) {
+    var removed = !!hidden[it.code];
+    card.classList.toggle("removed", removed);
+    card.classList.toggle("hidecard", hideRemoved && removed);
+    card.querySelector(".rp-keep").classList.toggle("sel", !removed);
+    card.querySelector(".rp-remove").classList.toggle("sel", removed);
+  }
+
+  var reviewBtn = document.getElementById("rp-review");
+  reviewBtn.addEventListener("click", function () {
+    var on = document.body.classList.toggle("reviewing");
+    reviewBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    reviewBtn.textContent = on ? "Review mode ON — tap Keep/Remove" : "Review mode";
+  });
+  var hideBtn = document.getElementById("rp-hide");
+  hideBtn.addEventListener("click", function () {
+    hideRemoved = !hideRemoved;
+    hideBtn.setAttribute("aria-pressed", hideRemoved ? "true" : "false");
+    Array.prototype.forEach.call(document.querySelectorAll(".rp-card"), function (c) {
+      c.classList.toggle("hidecard", hideRemoved && !!hidden[c.getAttribute("data-code")]);
+    });
+  });
+  document.getElementById("rp-export").addEventListener("click", function () {
+    var kept = rpFlat.filter(function (i) { return !hidden[i.code]; });
+    var removed = rpFlat.filter(function (i) { return !!hidden[i.code]; });
+    var payload = { exported: new Date().toISOString(), keptCount: kept.length, removedCount: removed.length,
+      kept: kept, removedCodes: removed.map(function (i) { return i.code; }) };
+    var blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "reposts-kept.json";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  rpRefreshCount();
+
+  var rpViewer = document.getElementById("rp-viewer");
+  var rpIframe = document.getElementById("rpv-iframe");
+  var rpTitleEl = document.getElementById("rpv-title");
+  var rpCountEl2 = document.getElementById("rpv-count");
+  var rpOpenEl = document.getElementById("rpv-open");
+  var rpIndex = -1;
+  var rpLastFocus = null;
+
+  function renderViewer() {
+    if (rpIndex < 0) return;
+    var it = rpFlat[rpIndex];
+    rpIframe.src = "https://www.instagram.com/" + it.kind + "/" + it.code + "/embed";
+    rpOpenEl.href = it.url;
+    rpTitleEl.textContent = it.title + " — " + it.venue;
+    rpCountEl2.textContent = (rpIndex + 1) + " / " + rpFlat.length;
+  }
+  function openViewer(i) {
+    rpIndex = i;
+    rpLastFocus = document.activeElement;
+    renderViewer();
+    rpViewer.classList.add("open");
+    rpViewer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("rpv-close").focus();
+  }
+  function closeViewer() {
+    rpViewer.classList.remove("open");
+    rpViewer.setAttribute("aria-hidden", "true");
+    rpIframe.src = "";
+    document.body.style.overflow = "";
+    if (rpLastFocus && rpLastFocus.focus) rpLastFocus.focus();
+  }
+  function stepViewer(d) {
+    if (rpIndex < 0) return;
+    rpIndex = (rpIndex + d + rpFlat.length) % rpFlat.length;
+    renderViewer();
+  }
+  document.getElementById("rpv-close").addEventListener("click", closeViewer);
+  document.getElementById("rpv-prev").addEventListener("click", function () { stepViewer(-1); });
+  document.getElementById("rpv-next").addEventListener("click", function () { stepViewer(1); });
+  document.addEventListener("keydown", function (e) {
+    if (!rpViewer.classList.contains("open")) return;
+    if (e.key === "Escape") closeViewer();
+    else if (e.key === "ArrowLeft") stepViewer(-1);
+    else if (e.key === "ArrowRight") stepViewer(1);
+  });
+
 })();
 </script>
 </body>

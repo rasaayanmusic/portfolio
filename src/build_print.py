@@ -13,19 +13,26 @@ raw = re.sub(r"([{,]\s*)([A-Za-z_]+)(\s*):", r'\1"\2":', raw)          # quote b
 raw = re.sub(r",\s*([}\]])", r"\1", raw)                               # drop trailing commas
 data = json.loads(raw)
 
-sectors = {s["id"]: s for s in data["sectors"]}
-def photos(sid):
-    return [p for p in data["photos"] if p["sector"] == sid]
-def fig(p, num):
-    return (f'<figure><div class="matte"><img src="../assets/{p["file"]}" alt="{p["alt"]}"></div>'
-            f'<figcaption><span class="ttl">{p["title"]}</span>'
-            f'<span class="num">{num:02d}</span></figcaption></figure>')
+SECTIONS = data["sectors"]
+# only the short-cut picks go in the print copy; full set stays on the website
+def picks():
+    return [p for p in data["photos"] if p.get("pick")]
 
-# flat numbering follows sector order
-flat = []
-for s in data["sectors"]:
-    flat += photos(s["id"])
-num = {p["file"]: i + 1 for i, p in enumerate(flat)}
+def path_of(p):
+    return (p["dir"] + "/" if p.get("dir") else "") + p["file"]
+
+def src_of(p):
+    return "../assets/" + path_of(p)
+
+def photos(s):
+    return [p for p in picks() if p["sector"] == s["id"] and (not s.get("sub") or p.get("sub") == s["sub"])]
+
+# photo credits: no captions under photos, only the cover figure gets a number
+def fig(p):
+    return f'<figure><div class="matte"><img src="{src_of(p)}" alt="{p["alt"]}"></div></figure>'
+
+all_photos = data["photos"]
+num = {path_of(p): i + 1 for i, p in enumerate(all_photos)}
 
 def grid_page(sec_id, title, lede, items_html, cls, pageno, total, kicker_extra=""):
     s = sectors[sec_id]
@@ -39,12 +46,11 @@ def grid_page(sec_id, title, lede, items_html, cls, pageno, total, kicker_extra=
   <div class="page-foot"><span>Photography · Film · Content</span><span>{pageno:02d} / {total}</span></div>
 </div>"""
 
-TOTAL = 11
 pages = []
 
 # P1 cover
 idx_html = "\n".join(
-    f'<div><span class="n">{i+1:02d}</span><span>{s["name"]}</span><span class="c">{len(photos(s["id"])):02d}</span></div>'
+    f'<div><span class="n">{i+1:02d}</span><span>{s["name"]}</span><span class="c">{len(photos(s)):02d}</span></div>'
     for i, s in enumerate(data["sectors"]))
 pages.append(f"""
 <div class="page cover">
@@ -54,7 +60,8 @@ pages.append(f"""
       <p class="kicker">Photography · Film · Sound</p>
       <h1 class="cover-title">Chirag<br>Anand</h1>
       <p class="cover-roles">Cinematographer · Photographer · Editor · DJ (RASAAYAN)</p>
-      <p class="cover-lede">Food &amp; beverage, venue spaces, vibes, events and wellness — photographed and edited for venues, brands and listings. <span>I managed content for venues. Portable setup for quick shoots; full setup for long shoots.</span></p>
+      <p class="cover-lede">Sound &amp; yoga, food, drinks, interiors, chefs and nights out — photographed and edited for venues, brands and listings. <span>I managed content for venues. Portable setup for quick shoots; full setup for long shoots.</span></p>
+      <p class="cover-tools">Short cut of {len(picks())} frames · full set of {len(all_photos)} frames on the website.</p>
       <p class="cover-tools"><b>Tools:</b> Sony A7 V · DaVinci Resolve · Adobe suite · Ableton Suite</p>
       <div class="cover-index">{idx_html}</div>
     </div>
@@ -63,74 +70,48 @@ pages.append(f"""
       <div class="cc-row"><a href="https://rasaayanmusic.github.io/portfolio/">rasaayanmusic.github.io/portfolio</a><span class="cc-sep">·</span><span style="color:var(--muted)">Press kit: rasaayanmusic.github.io/presskit</span></div>
     </div>
   </div>
-  <div class="cover-right"><figure class="cover-fig"><div class="matte"><img src="../assets/wellness-10.jpg" alt="Wellness practice — legs raised straight above the mat"></div>
-  <figcaption><span class="ttl">Legs up</span><span class="num">{num['wellness-10.jpg']:02d}</span></figcaption></figure></div>
+  <div class="cover-right"><figure class="cover-fig"><div class="matte"><img src="../assets/wellness-10.jpg" alt="Yoga practice — legs raised straight above the mat"></div>
+  <figcaption><span class="ttl">Yoga practice</span><span class="num">{num['wellness-10.jpg']:02d}</span></figcaption></figure></div>
 </div>""")
 
-def figs(sid, subset=None):
-    ps = photos(sid) if subset is None else [p for p in photos(sid) if p["file"] in subset]
-    return "".join(fig(p, num[p["file"]]) for p in ps)
-
-def row_fig(p):
-    return (f'<figure style="flex:{p["ratio"]} 1 0"><div class="matte"><img src="../assets/{p["file"]}" alt="{p["alt"]}"></div>'
-            f'<figcaption><span class="ttl">{p["title"]}</span><span class="num">{num[p["file"]]:02d}</span></figcaption></figure>')
-
-def rows_page(sec_id, title, lede, rows, pageno, kicker_extra=""):
+def rows_page(sec, title, rows, kicker_extra=""):
     """rows: list of lists of photo dicts. Each row is a neat aligned strip;
     column widths follow each photo's own shape, so the whole photo fills its cell."""
-    s = sectors[sec_id]
-    inner = "".join('<div class="frow">' + "".join(row_fig(p) for p in r) + "</div>" for r in rows)
+    inner = "".join('<div class="frow">' + "".join(
+        f'<figure style="flex:{p["ratio"]} 1 0"><div class="matte"><img src="{src_of(p)}" alt="{p["alt"]}"></div></figure>'
+        for p in r) + "</div>" for r in rows)
     return f"""
 <div class="page">
   <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>{title}</span></div>
-  <div class="sector-head"><div><p class="kicker">{kicker_extra or title}</p><h1>{s['name']}</h1></div>
-  <p class="sector-lede">{lede}</p></div>
+  <div class="sector-head"><div><p class="kicker">{kicker_extra or title}</p><h1>{sec['name']}</h1></div>
+  <p class="sector-lede">{sec.get('desc', '')}</p></div>
   <div class="body-area ev-stack">{inner}</div>
-  <div class="page-foot"><span>Photography · Film · Content</span><span>{pageno:02d} / {TOTAL}</span></div>
+  <div class="page-foot"><span>Photography · Film · Content</span><span>@@PN@@</span></div>
 </div>"""
 
-eat = photos("eat")
-# Food I: one tall portrait left (full height) + 2x2 right — portraits stay big
-food1 = f"""
-<div class="page">
-  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Food &amp; beverage</span></div>
-  <div class="sector-head"><div><p class="kicker">Food &amp; beverage · I</p><h1>{sectors['eat']['name']}</h1></div>
-  <p class="sector-lede">{sectors['eat']['desc']}</p></div>
-  <div class="body-area"><div class="food1-grid">
-    {fig(eat[0], num[eat[0]['file']])}
-    <div class="food1-right">{''.join(fig(p, num[p['file']]) for p in eat[1:5])}</div>
-  </div></div>
-  <div class="page-foot"><span>Photography · Film · Content</span><span>02 / {TOTAL}</span></div>
-</div>"""
-pages.append(food1)
-pages.append(rows_page("eat", "Food & beverage", sectors["eat"]["desc"],
-    [eat[5:9]], 3, "Food & beverage · II"))
-sp = photos("space")
-pages.append(rows_page("space", "Venue spaces", sectors["space"]["desc"],
-    [sp[0:4]], 4))
-pe = photos("people")
-pages.append(rows_page("people", "Vibes", sectors["people"]["desc"],
-    [pe[0:4], pe[4:7]], 5))
-pages.append(rows_page("detail", "Details & products", sectors["detail"]["desc"],
-    [photos("detail")], 6))
-# events: first two wide on top row, rest below
-ev = photos("live")
-ev_html = ('<div class="row ev-r1">' + "".join(fig(p, num[p["file"]]) for p in ev[:2]) + "</div>"
-           '<div class="row ev-r2">' + "".join(fig(p, num[p["file"]]) for p in ev[2:]) + "</div>")
-pages.append(f"""
-<div class="page">
-  <div class="inner-head"><span><b>Chirag Anand</b> — Portfolio</span><span>Events</span></div>
-  <div class="sector-head"><div><p class="kicker">Events</p><h1>{sectors['live']['name']}</h1></div>
-  <p class="sector-lede">{sectors['live']['desc']}</p></div>
-  <div class="body-area ev-stack">{ev_html}</div>
-  <div class="page-foot"><span>Photography · Film · Content</span><span>07 / {TOTAL}</span></div>
-</div>""")
+ROMAN = ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+PER_PAGE = 8
 
-well = photos("wellness")
-pages.append(rows_page("wellness", "Wellness & movement", sectors["wellness"]["desc"],
-    [well[0:3], well[3:6]], 8, "Wellness & movement · I"))
-pages.append(rows_page("wellness", "Wellness & movement", sectors["wellness"]["desc"],
-    [well[6:9], well[9:12]], 9, "Wellness & movement · II — short film at rasaayanmusic.github.io/portfolio"))
+def section_pages(sec):
+    """Every section gets as many pages as its picks need: max 8 photos a page, two rows."""
+    ps = photos(sec)
+    if not ps:
+        return []
+    n_pages = -(-len(ps) // PER_PAGE)
+    per = -(-len(ps) // n_pages)
+    out = []
+    for k in range(n_pages):
+        chunk = ps[k * per:(k + 1) * per]
+        nrow = 2 if len(chunk) > 4 else 1
+        rsize = -(-len(chunk) // nrow)
+        rows = [chunk[i:i + rsize] for i in range(0, len(chunk), rsize)]
+        label = sec["name"]
+        kicker = label if n_pages == 1 else f"{label} · {ROMAN[k + 1]}"
+        out.append(rows_page(sec, label, rows, kicker))
+    return out
+
+for s_ in SECTIONS:
+    pages.extend(section_pages(s_))
 
 # links page — generated from data, clickable
 groups = [("live", "Events & stage"), ("food", "Food, drink & venues"), ("music", "Music & mixes")]
@@ -159,16 +140,14 @@ pages.append(f"""
     <div><div class="lg-head"><h2 style="visibility:hidden">Food</h2><span></span></div>{food2}</div>
   </div>
   <div class="links-bottom"><span class="lb-big">Full archive — <b>rasaayanmusic.github.io/portfolio</b></span><span>{len(data['links'])} links · Instagram &amp; YouTube · updated Dec 2026</span></div>
-  <div class="page-foot" style="border-top:none;padding-top:4.5mm"><span>Photography · Film · Content</span><span>11 / {TOTAL}</span></div>
+  <div class="page-foot" style="border-top:none;padding-top:4.5mm"><span>Photography · Film · Content</span><span>@@PN@@</span></div>
 </div>""")
 
 # back cover
 strip_files = ["wellness-03.jpg", "eat-03.jpg", "live-02.jpg"]
-strip_titles = {"wellness-03.jpg": "Seated fold", "eat-03.jpg": "Matcha latte", "live-02.jpg": "Live percussion"}
 by_file = {p["file"]: p for p in data["photos"]}
 strip = "".join(
-    f'<figure><div class="matte"><img src="../assets/{f}" alt="{by_file[f]["alt"]}"></div>'
-    f'<figcaption><span class="ttl">{strip_titles[f]}</span><span class="num">{num[f]:02d}</span></figcaption></figure>'
+    f'<figure><div class="matte"><img src="../assets/{f}" alt="{by_file[f]["alt"]}"></div></figure>'
     for f in strip_files)
 pages.append(f"""
 <div class="page back">
@@ -184,7 +163,7 @@ pages.append(f"""
     </div>
   </div>
   <div class="back-strip">{strip}</div>
-  <div class="page-foot" style="margin-top:5mm"><span>© 2026 Chirag Anand · RASAAYAN</span><span>11 / {TOTAL}</span></div>
+  <div class="page-foot" style="margin-top:5mm"><span>© 2026 Chirag Anand · RASAAYAN</span><span>@@PN@@</span></div>
 </div>""")
 
 CSS = """
@@ -285,6 +264,10 @@ CSS = """
   .back-strip .matte{padding:2mm}
 """
 
+for i, pg in enumerate(pages):
+    pages[i] = pg.replace("@@PN@@", f"{i + 1:02d} / {len(pages):02d}")
+TOTAL = len(pages)
+
 html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -299,4 +282,4 @@ html = f"""<!DOCTYPE html>
 """
 out = ROOT / "src" / "print.html"
 out.write_text(html)
-print(f"wrote {out} pages={len(pages)} photos={len(flat)} links={len(data['links'])}")
+print(f"wrote {out} pages={len(pages)} photos={len(picks())} of {len(all_photos)} links={len(data['links'])}")

@@ -206,6 +206,33 @@
   <div id="duo-sections"></div>
 </div></section>
 
+
+<section class="band" id="next"><div class="wrap">
+  <div class="band-head">
+    <h2>No frames of this. Yet.</h2>
+    <p>Honest, because it matters: there is no portfolio of yin or breathwork with live sound yet — that work is what we are building now.</p>
+  </div>
+  <div class="deal">
+    <div class="deal-card">
+      <h3>What we sell today</h3>
+      <ul>
+        <li>Yin yoga with live soundscapes (RASAAYAN)</li>
+        <li>Pranayama / breathwork with live sound</li>
+        <li>Founding sessions in your space — shot together for the cover, film and posts</li>
+      </ul>
+    </div>
+    <div class="deal-card paid">
+      <h3>What we need from the space</h3>
+      <ul>
+        <li>Room for 15–20 mats, quiet hours</li>
+        <li>A date — we bring sound, mats guidance and coverage</li>
+        <li>First session becomes the portfolio: photos, vertical film, cover</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">We would rather book one founding session and shoot it properly than promise a portfolio we do not have yet. That first reel is the sales pitch.</p>
+</div></section>
+
 <section class="cta"><div class="wrap">
   <h2>Book a session <span>or a shoot.</span></h2>
   <p>Venues, studios, hotels and brands — tell us the space and the date you have in mind.</p>
@@ -230,15 +257,15 @@
   if (!DATA) return;
 
   var SECTIONS = [
-    { n: "01", title: "Sound & yoga — the duo", desc: "RASAAYAN on sound and decks, Foolproof Yoga on yin and breath.", href: "#dj-and-sound",
+    { n: "01", title: "Sound & yoga — the duo", desc: "RASAAYAN on sound and decks, Foolproof Yoga on yin and breath.", href: "index.html#behind-the-decks",
       pick: function (p) { return p.sector === "dj" && p.pick; }, limit: 8, fallback: function (p) { return p.sector === "dj"; } },
     { n: "02", title: "Food", desc: "Plates and menus, styled and shot in natural light.", href: "index.html#food",
       pick: function (p) { return p.sector === "eat" && p.sub === "food" && p.pick; }, limit: 8, fallback: function (p) { return p.sector === "eat" && p.sub === "food"; } },
-    { n: "03", title: "Interiors & spaces", desc: "Rooms, terraces and corners — calm, listing-ready frames.", href: "index.html#interiors-and-spaces",
+    { n: "03", title: "Interiors & spaces", desc: "Rooms, terraces and corners — calm, listing-ready frames.", href: "index.html#spaces-lived-in",
       pick: function (p) { return p.sector === "space" && p.pick; }, limit: 8, fallback: function (p) { return p.sector === "space"; } },
-    { n: "04", title: "Chefs & craft", desc: "Chefs, baristas and the team at work.", href: "index.html#chefs-and-craft",
+    { n: "04", title: "Chefs & craft", desc: "Chefs, baristas and the team at work.", href: "index.html#at-work",
       pick: function (p) { return p.sector === "craft" && p.pick; }, limit: 8, fallback: function (p) { return p.sector === "craft"; } },
-    { n: "05", title: "Yoga shoot", desc: "Stillness, breath and slow practice in natural light.", href: "index.html#sound-and-yoga",
+    { n: "05", title: "Yoga shoot", desc: "Stillness, breath and slow practice in natural light.", href: "index.html#breath-framed",
       pick: function (p) { return p.sector === "yoga" && p.pick; }, limit: 10, fallback: function (p) { return p.sector === "yoga"; } }
   ];
 

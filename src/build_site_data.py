@@ -11,16 +11,24 @@ PJ = ROOT / "photos.js"
 AJ = ROOT / "archive.js"
 
 SECTORS = [
-    {"id": "yoga", "name": "Sound & yoga", "desc": "Yin, breathwork and live sound — the yoga shoot and the stillness around it."},
+    {"id": "yoga", "name": "Breath, framed", "desc": "Yoga sessions I photographed — the practice was theirs, the framing mine."},
     {"id": "eat", "sub": "food", "name": "Food", "desc": "Plates, menus and signature dishes, shot in natural light."},
-    {"id": "eat", "sub": "drink", "name": "Drinks & bar", "desc": "Cocktails, coffee and bar moments."},
-    {"id": "space", "name": "Interiors & spaces", "desc": "Rooms, terraces and corners — calm, listing-ready frames."},
-    {"id": "craft", "name": "Chefs & craft", "desc": "Chefs, baristas and the team at work in the kitchen and at the counter."},
-    {"id": "people", "name": "People & table", "desc": "Guests and everyday moments, shot without posing."},
-    {"id": "live", "name": "Events & stage", "desc": "Live coverage — crowds, stages and the room at full energy."},
-    {"id": "dj", "name": "DJ & sound", "desc": "Booth and crowd moments from DJ sets."},
-    {"id": "detail", "name": "Details & products", "desc": "Still-life and product frames for packaging and brand stories."},
+    {"id": "eat", "sub": "drink", "name": "In the glass", "desc": "Drinks and the small details around them — poured, garnished, shot close."},
+    {"id": "space", "name": "Spaces, lived in", "desc": "Rooms with life in them — space, vibe and people in one frame."},
+    {"id": "craft", "name": "At work", "desc": "Chefs, servers and the floor team — the work behind the room."},
+    {"id": "people", "name": "At the table", "desc": "Guests and everyday moments, shot without posing."},
+    {"id": "live", "name": "The room, live", "desc": "Stages, crowds and rooms at full energy — covered live."},
+    {"id": "dj", "name": "Behind the decks", "desc": "Booth moments from sets I played, shot and covered."},
 ]
+
+# Hand-arranged by vibe, 29 Dec (Chirag: sense it yourself, arrange by vibe).
+SECTOR_OVERRIDES = {
+    "sel-040.jpg": ("eat", "food"), "people-05.jpg": ("people", ""), "sel-087.jpg": ("people", ""),
+    "sel-132.jpg": ("people", ""), "sel-005.jpg": ("live", ""), "sel-118.jpg": ("people", ""),
+    "detail-01.jpg": ("eat", "food"), "detail-02.jpg": ("people", ""), "sel-046.jpg": ("eat", "drink"),
+    "sel-098.jpg": ("space", ""), "sel-109.jpg": ("space", ""), "sel-122.jpg": ("space", ""), "sel-143.jpg": ("space", ""),
+}
+DROP_FILES = {"space-04.jpg"}  # same frame as sel-147 (people)
 
 EAT_SUB = {
     "eat-01.jpg": "food", "eat-02.jpg": "drink", "eat-03.jpg": "drink", "eat-04.jpg": "drink",
@@ -114,10 +122,16 @@ def main():
     out = []
     for p in curated:
         sec = "yoga" if p["sector"] == "wellness" else p["sector"]
+        if p["file"] in DROP_FILES:
+            continue
+        if p["file"] in SECTOR_OVERRIDES:
+            sec, ov_sub = SECTOR_OVERRIDES[p["file"]]
+        else:
+            ov_sub = None
         o = {"file": p["file"], "ratio": p["ratio"], "sector": sec,
              "title": p["title"], "alt": p["alt"]}
         if sec == "eat":
-            o["sub"] = EAT_SUB.get(p["file"], "food")
+            o["sub"] = ov_sub or EAT_SUB.get(p["file"], "food")
         if p["file"] in PICK_ASSETS:
             o["pick"] = True
         out.append(o)
@@ -132,11 +146,15 @@ def main():
             continue
         sec = "yoga" if a["sector"] == "wellness" else a["sector"]
         sub = a.get("sub", "") or ""
+        if a["file"] in SECTOR_OVERRIDES:
+            sec, ov_sub = SECTOR_OVERRIDES[a["file"]]
+        else:
+            ov_sub = None
         o = {"file": a["file"], "dir": "archive", "ratio": a["ratio"], "sector": sec,
              "title": TITLES.get((sec, sub), "Frame"),
              "alt": ALTS.get((sec, sub), "Photograph")}
         if sec == "eat":
-            o["sub"] = sub or "food"
+            o["sub"] = ov_sub or sub or "food"
         if (folder_tag(a["folder"]), a["original"].lower()) in PICK_ARCHIVE:
             o["pick"] = True
         out.append(o)

@@ -295,13 +295,13 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#overview">Overview</a>
-      <a class="nav-opt" href="#sound-and-yoga">Yoga</a>
+      <a class="nav-opt" href="#breath-framed">Yoga</a>
       <a class="nav-opt" href="#food">Food</a>
-      <a class="nav-opt" href="#drinks-and-bar">Drinks</a>
-      <a class="nav-opt" href="#interiors-and-spaces">Spaces</a>
-      <a class="nav-opt" href="#chefs-and-craft">Chefs</a>
-      <a class="nav-opt" href="#events-and-stage">Events</a>
-      <a class="nav-opt" href="#dj-and-sound">DJ</a>
+      <a class="nav-opt" href="#in-the-glass">Glass</a>
+      <a class="nav-opt" href="#spaces-lived-in">Spaces</a>
+      <a class="nav-opt" href="#at-work">Work</a>
+      <a class="nav-opt" href="#the-room-live">Live</a>
+      <a class="nav-opt" href="#behind-the-decks">DJ</a>
       <a href="#film">Film</a>
       <a href="#reposts">Posts</a>
       <a href="logos.html">Brands</a>
@@ -323,7 +323,7 @@
         <div>
           <p class="hero-lede">
             Sound &amp; yoga, food, drinks, interiors, chefs and nights out — photographed and edited for venues, brands and listings.
-            <span class="soft">I managed content for venues, and I keep a portable setup for quick shoots, with a full setup for long shoots.</span>
+            <span class="soft">One multidisciplinary practice: I shoot it, edit it, play it — and now consult on the content itself. Portable setup for quick shoots; full setup for long shoots.</span>
           </p>
           <p class="hero-tools"><b>Tools:</b> Sony A7 V · DaVinci Resolve · Adobe suite · Ableton Suite</p>
           <div class="hero-links">
@@ -682,15 +682,14 @@
   /* ---------- overview: chips + short/everything ---------- */
   var CHIPS = [
     { id: "all", label: "All" },
-    { id: "yoga", label: "Sound & yoga" },
+    { id: "yoga", label: "Yoga" },
     { id: "food", label: "Food" },
-    { id: "drink", label: "Drinks & bar" },
+    { id: "drink", label: "In the glass" },
     { id: "space", label: "Spaces" },
-    { id: "craft", label: "Chefs & craft" },
-    { id: "people", label: "People & table" },
-    { id: "live", label: "Events" },
-    { id: "dj", label: "DJ & sound" },
-    { id: "detail", label: "Details" }
+    { id: "craft", label: "At work" },
+    { id: "people", label: "At the table" },
+    { id: "live", label: "Live" },
+    { id: "dj", label: "Behind the decks" }
   ];
   var ovGrid = document.getElementById("ov-grid");
   var ovChips = document.getElementById("ov-chips");
@@ -782,6 +781,8 @@
   var vwIndex = -1, vwLastFocus = null;
 
   function embedSrc(url) {
+    var pl = url.match(/list=([A-Za-z0-9_-]{6,})/);
+    if (pl && url.indexOf("playlist") !== -1) return { src: "https://www.youtube-nocookie.com/embed/videoseries?list=" + pl[1], wide: true };
     var yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{6,})/);
     if (yt) return { src: "https://www.youtube-nocookie.com/embed/" + yt[1], wide: true };
     var ig = url.match(/instagram\.com\/(p|reel|reels)\/([\w-]+)/);
@@ -906,7 +907,11 @@
   RP.forEach(function (g) { g.items.forEach(function (it) { it.venue = g.venue; rpFlat.push(it); }); });
   var LS_KEY = "portfolio-repost-hidden-v1";
   var hidden = {};
-  try { hidden = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch (e) { hidden = {}; }
+  rpFlat.forEach(function (i) { if (i.hiddenDefault) hidden[i.code] = true; });
+  try {
+    var savedHidden = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+    Object.keys(savedHidden).forEach(function (k) { hidden[k] = savedHidden[k]; });
+  } catch (e) {}
   var rpGroupsEl = document.getElementById("rp-groups");
   var rpCountEl = document.getElementById("rp-count");
   var hideRemoved = false;

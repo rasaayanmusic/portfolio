@@ -1,22 +1,22 @@
 /* ============================================================
    CHIRAG ANAND — PORTFOLIO DATA
-   Built by src/build_site_data.py from the curated list + archive.js.
-   Section order: Sound & yoga, Food, Drinks & bar, Interiors & spaces,
-   Chefs & craft, People & table, Events & stage, DJ & sound, Details.
+   Built by src/build_site_data.py, then hand-arranged 29 Dec:
+   precise titles (Breath, framed / In the glass / Spaces, lived in /
+   At work / At the table / The room, live / Behind the decks),
+   Details merged by vibe, duplicate space-04 dropped (same frame as sel-147).
    ============================================================ */
 
 window.PORTFOLIO = {
 
   sectors: [
-    {"id": "yoga", "name": "Sound & yoga", "desc": "Yin, breathwork and live sound — the yoga shoot and the stillness around it."},
+    {"id": "yoga", "name": "Breath, framed", "desc": "Yoga sessions I photographed — the practice was theirs, the framing mine."},
     {"id": "eat", "sub": "food", "name": "Food", "desc": "Plates, menus and signature dishes, shot in natural light."},
-    {"id": "eat", "sub": "drink", "name": "Drinks & bar", "desc": "Cocktails, coffee and bar moments."},
-    {"id": "space", "name": "Interiors & spaces", "desc": "Rooms, terraces and corners — calm, listing-ready frames."},
-    {"id": "craft", "name": "Chefs & craft", "desc": "Chefs, baristas and the team at work in the kitchen and at the counter."},
-    {"id": "people", "name": "People & table", "desc": "Guests and everyday moments, shot without posing."},
-    {"id": "live", "name": "Events & stage", "desc": "Live coverage — crowds, stages and the room at full energy."},
-    {"id": "dj", "name": "DJ & sound", "desc": "Booth and crowd moments from DJ sets."},
-    {"id": "detail", "name": "Details & products", "desc": "Still-life and product frames for packaging and brand stories."}
+    {"id": "eat", "sub": "drink", "name": "In the glass", "desc": "Drinks and the small details around them — poured, garnished, shot close."},
+    {"id": "space", "name": "Spaces, lived in", "desc": "Rooms with life in them — space, vibe and people in one frame."},
+    {"id": "craft", "name": "At work", "desc": "Chefs, servers and the floor team — the work behind the room."},
+    {"id": "people", "name": "At the table", "desc": "Guests and everyday moments, shot without posing."},
+    {"id": "live", "name": "The room, live", "desc": "Stages, crowds and rooms at full energy — covered live."},
+    {"id": "dj", "name": "Behind the decks", "desc": "Booth moments from sets I played, shot and covered."}
   ],
 
   photos: [
@@ -43,7 +43,6 @@ window.PORTFOLIO = {
     { file: "space-01.jpg", ratio: 0.8, sector: "space", title: "Corner table", alt: "Guest reading at a window table in a plant-filled cafe" },
     { file: "space-02.jpg", ratio: 0.667, sector: "space", title: "Balcony seating", alt: "Open-air balcony seating with plants and terracotta walls", pick: true },
     { file: "space-03.jpg", ratio: 0.667, sector: "space", title: "Table for two", alt: "Guests at a table beside a leafy balcony" },
-    { file: "space-04.jpg", ratio: 0.8, sector: "space", title: "Lunch service", alt: "Woman having lunch at a bright window table" },
     { file: "space-05.jpg", ratio: 0.8, sector: "space", title: "Bar corner", alt: "Warm bar corner with wooden chairs and plants", pick: true },
     { file: "space-06.jpg", ratio: 0.8, sector: "space", title: "Lounge seating", alt: "Lounge with sofa, low table and patterned floor" },
     { file: "space-07.jpg", ratio: 0.8, sector: "space", title: "Bar stools by window", alt: "Bar stools in front of a leafy window", pick: true },
@@ -60,7 +59,7 @@ window.PORTFOLIO = {
     { file: "people-11.jpg", ratio: 0.666, sector: "people", title: "Table conversation", alt: "Two friends talking over a shared table" },
     { file: "people-03.jpg", ratio: 0.667, sector: "craft", title: "Service line", alt: "Kitchen team working at the service line" },
     { file: "people-04.jpg", ratio: 0.8, sector: "craft", title: "Plating", alt: "Chef in whites plating a dish", pick: true },
-    { file: "people-05.jpg", ratio: 0.667, sector: "craft", title: "Clay pot", alt: "Chef holding a clay pot in a plant-filled dining room" },
+    { file: "people-05.jpg", ratio: 0.667, sector: "people", title: "Clay pot", alt: "Chef holding a clay pot in a plant-filled dining room" },
     { file: "people-06.jpg", ratio: 0.8, sector: "craft", title: "Steam and pastry", alt: "Two chefs with a bamboo steamer" },
     { file: "craft-01.jpg", ratio: 0.666, sector: "craft", title: "Chef plating", alt: "Chef in a tall hat pouring sauce onto a plate", pick: true },
     { file: "craft-02.jpg", ratio: 0.666, sector: "craft", title: "Grill chef", alt: "Chef working a charcoal grill", pick: true },
@@ -83,8 +82,8 @@ window.PORTFOLIO = {
     { file: "dj-06.jpg", ratio: 1.5, sector: "dj", title: "Hands on decks", alt: "DJ at the decks under blue stage light", pick: true },
     { file: "dj-07.jpg", ratio: 1.5, sector: "dj", title: "Blue set", alt: "DJ at the decks in a blue-lit room", pick: true },
     { file: "dj-08.jpg", ratio: 1.778, sector: "dj", title: "Red-lit crowd", alt: "Crowd lit by red light and a disco ball", pick: true },
-    { file: "detail-01.jpg", ratio: 0.8, sector: "detail", title: "Gift hamper", alt: "Hands holding an open gift hamper of snacks", pick: true },
-    { file: "detail-02.jpg", ratio: 0.667, sector: "detail", title: "In hand", alt: "Hands holding a pink flower in a dark kitchen", pick: true },
+    { file: "detail-01.jpg", ratio: 0.8, sector: "eat", sub: "food", title: "Gift hamper", alt: "Hands holding an open gift hamper of snacks", pick: true },
+    { file: "detail-02.jpg", ratio: 0.667, sector: "people", title: "In hand", alt: "Hands holding a pink flower in a dark kitchen", pick: true },
     { file: "wellness-01.jpg", ratio: 0.666, sector: "yoga", title: "Low lunge", alt: "Yoga practice — low lunge on a mat" },
     { file: "wellness-02.jpg", ratio: 0.666, sector: "yoga", title: "Standing stretch", alt: "Yoga practice — standing side stretch under a canopy", pick: true },
     { file: "wellness-03.jpg", ratio: 1.779, sector: "yoga", title: "Seated fold", alt: "Yoga practice — deep seated fold in a bright courtyard", pick: true },
@@ -103,7 +102,7 @@ window.PORTFOLIO = {
     { file: "sel-002.jpg", dir: "archive", ratio: 0.8, sector: "eat", sub: "drink", title: "Drink", alt: "Drinks photograph", pick: true },
     { file: "sel-003.jpg", dir: "archive", ratio: 0.8, sector: "eat", sub: "drink", title: "Drink", alt: "Drinks photograph", pick: true },
     { file: "sel-004.jpg", dir: "archive", ratio: 0.8, sector: "eat", sub: "drink", title: "Drink", alt: "Drinks photograph" },
-    { file: "sel-005.jpg", dir: "archive", ratio: 1.25, sector: "people", title: "At the table", alt: "People at the table photograph" },
+    { file: "sel-005.jpg", dir: "archive", ratio: 1.25, sector: "live", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-006.jpg", dir: "archive", ratio: 0.667, sector: "live", title: "Live", alt: "Event photograph" },
     { file: "sel-007.jpg", dir: "archive", ratio: 0.667, sector: "eat", sub: "food", title: "Food", alt: "Food photograph" },
     { file: "sel-008.jpg", dir: "archive", ratio: 0.667, sector: "live", title: "Live", alt: "Event photograph", pick: true },
@@ -135,13 +134,13 @@ window.PORTFOLIO = {
     { file: "sel-037.jpg", dir: "archive", ratio: 0.667, sector: "eat", sub: "food", title: "Food", alt: "Food photograph" },
     { file: "sel-038.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-039.jpg", dir: "archive", ratio: 0.667, sector: "space", title: "Interior", alt: "Interior photograph", pick: true },
-    { file: "sel-040.jpg", dir: "archive", ratio: 0.667, sector: "space", title: "Interior", alt: "Interior photograph" },
+    { file: "sel-040.jpg", dir: "archive", ratio: 0.667, sector: "eat", sub: "food", title: "Interior", alt: "Interior photograph" },
     { file: "sel-041.jpg", dir: "archive", ratio: 0.667, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph", pick: true },
     { file: "sel-042.jpg", dir: "archive", ratio: 0.667, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph", pick: true },
     { file: "sel-043.jpg", dir: "archive", ratio: 0.667, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
     { file: "sel-044.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-045.jpg", dir: "archive", ratio: 0.667, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
-    { file: "sel-046.jpg", dir: "archive", ratio: 0.667, sector: "detail", title: "Detail", alt: "Product detail photograph", pick: true },
+    { file: "sel-046.jpg", dir: "archive", ratio: 0.667, sector: "eat", sub: "drink", title: "Detail", alt: "Product detail photograph", pick: true },
     { file: "sel-047.jpg", dir: "archive", ratio: 0.8, sector: "space", title: "Interior", alt: "Interior photograph", pick: true },
     { file: "sel-048.jpg", dir: "archive", ratio: 0.8, sector: "eat", sub: "food", title: "Food", alt: "Food photograph" },
     { file: "sel-049.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "At the table", alt: "People at the table photograph" },
@@ -173,7 +172,7 @@ window.PORTFOLIO = {
     { file: "sel-084.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-085.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-086.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
-    { file: "sel-087.jpg", dir: "archive", ratio: 0.75, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
+    { file: "sel-087.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "In the kitchen", alt: "Kitchen and craft photograph" },
     { file: "sel-088.jpg", dir: "archive", ratio: 0.75, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
     { file: "sel-089.jpg", dir: "archive", ratio: 0.75, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
     { file: "sel-090.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
@@ -184,7 +183,7 @@ window.PORTFOLIO = {
     { file: "sel-095.jpg", dir: "archive", ratio: 0.75, sector: "live", title: "Live", alt: "Event photograph", pick: true },
     { file: "sel-096.jpg", dir: "archive", ratio: 0.75, sector: "live", title: "Live", alt: "Event photograph" },
     { file: "sel-097.jpg", dir: "archive", ratio: 0.75, sector: "live", title: "Live", alt: "Event photograph" },
-    { file: "sel-098.jpg", dir: "archive", ratio: 0.75, sector: "detail", title: "Detail", alt: "Product detail photograph" },
+    { file: "sel-098.jpg", dir: "archive", ratio: 0.75, sector: "space", title: "Detail", alt: "Product detail photograph" },
     { file: "sel-099.jpg", dir: "archive", ratio: 0.75, sector: "space", title: "Interior", alt: "Interior photograph" },
     { file: "sel-100.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-101.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
@@ -195,7 +194,7 @@ window.PORTFOLIO = {
     { file: "sel-106.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph", pick: true },
     { file: "sel-107.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-108.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
-    { file: "sel-109.jpg", dir: "archive", ratio: 0.75, sector: "detail", title: "Detail", alt: "Product detail photograph" },
+    { file: "sel-109.jpg", dir: "archive", ratio: 0.75, sector: "space", title: "Detail", alt: "Product detail photograph" },
     { file: "sel-110.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-111.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-112.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
@@ -204,11 +203,11 @@ window.PORTFOLIO = {
     { file: "sel-115.jpg", dir: "archive", ratio: 0.75, sector: "space", title: "Interior", alt: "Interior photograph" },
     { file: "sel-116.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph", pick: true },
     { file: "sel-117.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
-    { file: "sel-118.jpg", dir: "archive", ratio: 0.75, sector: "live", title: "Live", alt: "Event photograph" },
+    { file: "sel-118.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "Live", alt: "Event photograph" },
     { file: "sel-119.jpg", dir: "archive", ratio: 0.75, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
     { file: "sel-120.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-121.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
-    { file: "sel-122.jpg", dir: "archive", ratio: 0.75, sector: "detail", title: "Detail", alt: "Product detail photograph" },
+    { file: "sel-122.jpg", dir: "archive", ratio: 0.75, sector: "space", title: "Detail", alt: "Product detail photograph" },
     { file: "sel-123.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-124.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-125.jpg", dir: "archive", ratio: 0.562, sector: "people", title: "At the table", alt: "People at the table photograph" },
@@ -218,7 +217,7 @@ window.PORTFOLIO = {
     { file: "sel-129.jpg", dir: "archive", ratio: 0.75, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
     { file: "sel-130.jpg", dir: "archive", ratio: 0.75, sector: "eat", sub: "drink", title: "Drink", alt: "Drinks photograph" },
     { file: "sel-131.jpg", dir: "archive", ratio: 0.75, sector: "people", title: "At the table", alt: "People at the table photograph" },
-    { file: "sel-132.jpg", dir: "archive", ratio: 0.667, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
+    { file: "sel-132.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "In the kitchen", alt: "Kitchen and craft photograph" },
     { file: "sel-133.jpg", dir: "archive", ratio: 0.667, sector: "eat", sub: "drink", title: "Drink", alt: "Drinks photograph" },
     { file: "sel-134.jpg", dir: "archive", ratio: 0.667, sector: "eat", sub: "drink", title: "Drink", alt: "Drinks photograph", pick: true },
     { file: "sel-135.jpg", dir: "archive", ratio: 0.667, sector: "craft", title: "In the kitchen", alt: "Kitchen and craft photograph" },
@@ -229,7 +228,7 @@ window.PORTFOLIO = {
     { file: "sel-140.jpg", dir: "archive", ratio: 0.8, sector: "eat", sub: "food", title: "Food", alt: "Food photograph" },
     { file: "sel-141.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "At the table", alt: "People at the table photograph", pick: true },
     { file: "sel-142.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "At the table", alt: "People at the table photograph" },
-    { file: "sel-143.jpg", dir: "archive", ratio: 0.667, sector: "detail", title: "Detail", alt: "Product detail photograph" },
+    { file: "sel-143.jpg", dir: "archive", ratio: 0.667, sector: "space", title: "Detail", alt: "Product detail photograph" },
     { file: "sel-144.jpg", dir: "archive", ratio: 0.8, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-145.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "At the table", alt: "People at the table photograph" },
     { file: "sel-146.jpg", dir: "archive", ratio: 0.667, sector: "people", title: "At the table", alt: "People at the table photograph" },
@@ -291,5 +290,9 @@ window.PORTFOLIO = {
     { group: "food", title: "Food shoot reel", meta: "", url: "https://www.instagram.com/yana_nath/reel/DeeN--RBZKp/" },
     { group: "food", title: "Salon reel", meta: "Dec 2026", url: "https://www.instagram.com/waxonwaxoff.in/reel/DgugrKYoBCJ/" },
     { group: "food", title: "Bakery shoot", meta: "Oct 2026", url: "https://www.instagram.com/yana_nath/p/Dd8dgOJDKsA/" },
-    { group: "music", title: "Progressive set", meta: "YouTube", url: "https://youtu.be/F3qW_3f3S7E" }]
+    { group: "music", title: "My progressive set — played & recorded", meta: "YouTube · full set", url: "https://youtu.be/F3qW_3f3S7E" },
+    { group: "music", title: "Orbs — full set, filmed by me", meta: "Recorded · Qora set", url: "https://www.youtube.com/watch?v=cQZSgcazFAc" },
+    { group: "music", title: "My set — played & recorded", meta: "Afrobeat · baile funk", url: "https://www.youtube.com/watch?v=psQC29FtAzw" },
+    { group: "live", title: "Maushi last day — coverage playlist", meta: "Recorded by me · playlist", url: "https://www.youtube.com/playlist?list=PLyRDnnxhiVHnOe0b6Wz_P6ydUbVeCnTdy" }
+  ]
 };

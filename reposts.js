@@ -1,5 +1,7 @@
 /* Repost index — generated from tags-by-account.md (29 Dec 2026), deduped.
-   Hidden-in-review codes live in the browser (localStorage), not here. */
+   hiddenDefault = removed by Chirag in Review mode, recovered from his Chrome
+   localStorage 29 Dec (29 posts) and baked in so clients never see culled posts.
+   Review-mode Keep/Remove still overrides per browser (localStorage). */
 window.REPOSTS = [
  {
   "id": "daily",
@@ -11,7 +13,8 @@ window.REPOSTS = [
     "title": "Jell-O shots",
     "meta": "26 Jun 2026",
     "url": "https://www.instagram.com/p/DaFEm_LjN7a/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DaA74Xvsdqi",
@@ -19,7 +22,8 @@ window.REPOSTS = [
     "title": "Lynston Throwback",
     "meta": "25 Jun",
     "url": "https://www.instagram.com/reel/DaA74Xvsdqi/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DZfMpfAALpd",
@@ -51,7 +55,8 @@ window.REPOSTS = [
     "title": "café cutie",
     "meta": "11 Apr",
     "url": "https://www.instagram.com/reel/DW_NfK8gJuB/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DW8ZvhggH9A",
@@ -59,7 +64,8 @@ window.REPOSTS = [
     "title": "Broadway launch",
     "meta": "10 Apr",
     "url": "https://www.instagram.com/reel/DW8ZvhggH9A/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DWBzvWADLmv",
@@ -67,7 +73,8 @@ window.REPOSTS = [
     "title": "Women's Day brunch",
     "meta": "18 Mar",
     "url": "https://www.instagram.com/p/DWBzvWADLmv/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DV_NotfjKE2",
@@ -75,7 +82,8 @@ window.REPOSTS = [
     "title": "House Arrest",
     "meta": "17 Mar",
     "url": "https://www.instagram.com/reel/DV_NotfjKE2/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DV8I8OTjGYo",
@@ -83,7 +91,8 @@ window.REPOSTS = [
     "title": "Sundaze",
     "meta": "16 Mar",
     "url": "https://www.instagram.com/reel/DV8I8OTjGYo/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DV54Q5HjBYm",
@@ -91,7 +100,8 @@ window.REPOSTS = [
     "title": "Sundaze",
     "meta": "15 Mar",
     "url": "https://www.instagram.com/reel/DV54Q5HjBYm/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DVqw90-jLbK",
@@ -99,7 +109,8 @@ window.REPOSTS = [
     "title": "Ajay Kumar story",
     "meta": "9 Mar",
     "url": "https://www.instagram.com/p/DVqw90-jLbK/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DVI1Sr2jCFl",
@@ -115,7 +126,8 @@ window.REPOSTS = [
     "title": "1st Feb night recap",
     "meta": "9 Feb",
     "url": "https://www.instagram.com/reel/DUkRn8HDK5X/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DUA0S7hE9pe",
@@ -131,7 +143,8 @@ window.REPOSTS = [
     "title": "Bushmills evening",
     "meta": "12 Jan",
     "url": "https://www.instagram.com/reel/DTcAF4mCLjS/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DTW2erjiFPH",
@@ -195,7 +208,8 @@ window.REPOSTS = [
     "title": "Hanging Garden tree",
     "meta": "9 Dec",
     "url": "https://www.instagram.com/p/DSCUGzJk6tk/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DQPJezXjAfW",
@@ -203,7 +217,8 @@ window.REPOSTS = [
     "title": "Wedding in Hell",
     "meta": "25 Oct",
     "url": "https://www.instagram.com/reel/DQPJezXjAfW/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DQMCiNADAZu",
@@ -211,7 +226,8 @@ window.REPOSTS = [
     "title": "Halloween",
     "meta": "24 Oct",
     "url": "https://www.instagram.com/reel/DQMCiNADAZu/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DQCML_JE980",
@@ -243,7 +259,8 @@ window.REPOSTS = [
     "title": "F1 screenings",
     "meta": "19 Sep",
     "url": "https://www.instagram.com/p/DOyCxLKE91W/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DOtR3KpjKxm",
@@ -259,7 +276,8 @@ window.REPOSTS = [
     "title": "Sunday Brunch",
     "meta": "9 Aug",
     "url": "https://www.instagram.com/reel/DNKVzD5MUII/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DM75OxbTurP",
@@ -275,7 +293,8 @@ window.REPOSTS = [
     "title": "Reel",
     "meta": "",
     "url": "https://www.instagram.com/reel/DSpPnwWDJ3K/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DaHH2OqCDyp",
@@ -313,7 +332,8 @@ window.REPOSTS = [
     "title": "Sesamo Margarita",
     "meta": "30 Sep",
     "url": "https://www.instagram.com/p/Dd6KT0kCHtp/",
-    "already": true
+    "already": true,
+    "hiddenDefault": true
    },
    {
     "code": "DcNh-XADyiW",
@@ -377,7 +397,8 @@ window.REPOSTS = [
     "title": "Tsuki ramen \"thank u @rasaayanmusic\"",
     "meta": "",
     "url": "https://www.instagram.com/p/DObaJsdCPUC/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DcLn9YdD9ho",
@@ -431,7 +452,8 @@ window.REPOSTS = [
     "title": "pour-over",
     "meta": "12 Nov",
     "url": "https://www.instagram.com/reel/Dfqq5JzB7P6/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "Dfo7YLbzoeU",
@@ -439,7 +461,8 @@ window.REPOSTS = [
     "title": "salmon & bagel",
     "meta": "12 Nov",
     "url": "https://www.instagram.com/reel/Dfo7YLbzoeU/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "Dfi8blhxij_",
@@ -471,7 +494,8 @@ window.REPOSTS = [
     "title": "gift box",
     "meta": "31 Oct",
     "url": "https://www.instagram.com/reel/DfKKuIcznrD/",
-    "already": true
+    "already": true,
+    "hiddenDefault": true
    },
    {
     "code": "De6bynCuE42",
@@ -479,7 +503,8 @@ window.REPOSTS = [
     "title": "gift box",
     "meta": "25 Oct",
     "url": "https://www.instagram.com/p/De6bynCuE42/",
-    "already": true
+    "already": true,
+    "hiddenDefault": true
    },
    {
     "code": "DeyBwLFomhx",
@@ -487,7 +512,8 @@ window.REPOSTS = [
     "title": "hummus spread",
     "meta": "21 Oct",
     "url": "https://www.instagram.com/reel/DeyBwLFomhx/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DeRLw16OnuT",
@@ -495,7 +521,8 @@ window.REPOSTS = [
     "title": "breakfast",
     "meta": "9 Oct",
     "url": "https://www.instagram.com/reel/DeRLw16OnuT/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    }
   ]
  },
@@ -517,7 +544,8 @@ window.REPOSTS = [
     "title": "Nancee — Maushi x Daily Holi",
     "meta": "23 Mar 2026",
     "url": "https://www.instagram.com/p/DWN_biNiFOV/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DJJg-sqycj8",
@@ -557,7 +585,8 @@ window.REPOSTS = [
     "title": "2024 Czar — first festival gig, Maushi x Daily Day",
     "meta": "4 Dec",
     "url": "https://www.instagram.com/reel/DDKBJlTN685/",
-    "already": false
+    "already": false,
+    "hiddenDefault": true
    },
    {
     "code": "DB3bjbxB-KV",

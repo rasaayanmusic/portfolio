@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cull videos — Chirag Anand</title>
+<style>
+  :root{
+    --paper:#F3EDE2; --paper2:#EDE5D6; --matte:#E8DFCE; --dark:#14110d;
+    --ink:#201C16; --muted:#6B6153; --accent:#96643A;
+    --line:rgba(32,28,22,.16); --line2:rgba(32,28,22,.34);
+    --sans:"Avenir Next","Avenir","Helvetica Neue",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1560px;margin:0 auto;padding:0 clamp(16px,3vw,40px)}
+  .top{position:sticky;top:0;z-index:30;background:rgba(243,237,226,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+  .top-in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .top-in a{text-decoration:none;color:var(--ink)}
+  .top-in a:hover{color:var(--accent)}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-top:34px}
+  h1{font-size:clamp(34px,5vw,60px);font-weight:700;line-height:1;letter-spacing:-.025em;margin-top:8px}
+  .lede{font-size:17px;color:var(--muted);max-width:800px;margin-top:12px}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:22px;position:sticky;top:56px;background:rgba(243,237,226,.96);z-index:20}
+  .chip,.btn{appearance:none;background:none;border:1px solid var(--line2);padding:7px 12px;font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .btn:hover,.chip:hover{border-color:var(--ink)}
+  .btn.on{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .count{font-size:13px;font-weight:700;color:var(--muted);margin-left:auto;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px;padding-bottom:40px;align-items:start}
+  @media(max-width:620px){.grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}}
+  .tile{background:var(--paper2);border:1px solid var(--line);position:relative}
+  .tile .frame{position:relative;background:var(--dark);line-height:0;cursor:pointer}
+  .tile video{width:100%;height:100%;object-fit:cover;display:block;background:#14110d}
+  .tile.culled .frame video{opacity:.3;filter:grayscale(.7)}
+  .tile .meta{font-size:12px;line-height:1.45;color:var(--muted);padding:8px 10px 10px;word-break:break-word}
+  .tile .meta b{color:var(--ink)}
+  .tile .cull{position:absolute;top:8px;right:8px;appearance:none;border:0;background:rgba(20,17,13,.82);color:#fff;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;cursor:pointer;z-index:2}
+  .tile .cull:hover{background:#8A3B2E}
+  .tile.culled .cull{background:#8A3B2E}
+  .tile .badge{position:absolute;top:8px;left:8px;background:rgba(243,237,226,.92);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;z-index:2}
+  .tile .badge.off{background:#6B6153;color:#fff}
+  .tile .playhint{position:absolute;right:8px;bottom:8px;background:rgba(20,17,13,.72);color:#F3EDE2;font-size:11px;font-weight:700;padding:4px 8px;line-height:1.2}
+
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(20,17,13,.97);display:none;flex-direction:column;padding:16px clamp(16px,3vw,40px) 24px}
+  .lb.open{display:flex}
+  .lb-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#E8DFCE;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-bottom:12px;max-width:1060px;width:100%;margin:0 auto}
+  .lb-bar button{appearance:none;background:none;border:0;color:#F3EDE2;font-family:var(--sans);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 2px}
+  .lb-bar button:hover{color:#E5B98A}
+  .lb-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0}
+  .lb-stage video{display:block;background:#000;max-width:min(94vw,1000px);max-height:calc(100vh - 230px)}
+  .lb-stage video.portrait{max-width:min(94vw,440px)}
+  .lb-meta{color:#9c9081;font-size:14px;text-align:center;max-width:760px}
+  .lb-cull{appearance:none;background:none;border:1px solid #c08552;color:#E5B98A;padding:8px 14px;font-family:var(--sans);font-size:13px;font-weight:700;cursor:pointer}
+  .lb-cull.on{background:#8A3B2E;border-color:#8A3B2E;color:#fff}
+  .lb-nav{position:fixed;top:50%;transform:translateY(-50%);width:48px;height:48px;font-size:20px;border:1px solid rgba(243,237,226,.3);background:rgba(243,237,226,.1);color:#F3EDE2;cursor:pointer}
+  .lb-prev{left:12px}.lb-next{right:12px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap top-in">
+  <span><a href="index.html"><b style="color:var(--ink)">Chirag Anand</b></a> — Cull videos</span>
+  <span class="nav-links">
+    <a href="videos.html">← Video wall</a>
+    <a href="index.html">Portfolio</a>
+    <a href="review.html">Photo review</a>
+  </span>
+</div></div>
+
+<div class="wrap">
+  <p class="kicker">Internal review · not linked to clients</p>
+  <h1>All selected videos</h1>
+  <p class="lede">Every clip from Selected All as a web copy (max 960px). Previews loop muted like GIFs so you can judge fast. Tap a clip for sound, play controls and fullscreen. Mark culls, then download the kept list — the wall hides culled clips on this device.</p>
+
+  <div class="toolbar">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+    <button class="chip" type="button" data-f="kept" aria-pressed="false">Kept</button>
+    <button class="chip" type="button" data-f="culled" aria-pressed="false">Culled</button>
+    <button class="chip" type="button" data-f="portrait" aria-pressed="false">Portrait</button>
+    <button class="chip" type="button" data-f="landscape" aria-pressed="false">Landscape</button>
+    <button class="btn" type="button" id="hide-culled" aria-pressed="false">Hide culled</button>
+    <button class="btn" type="button" id="export">Download kept list</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden style="padding:30px 0;color:var(--muted)">Nothing here.</p>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player" aria-hidden="true">
+  <div class="lb-bar">
+    <span id="lb-count"></span>
+    <span id="lb-name" style="text-transform:none;letter-spacing:.02em"></span>
+    <button class="lb-cull" type="button" id="lb-cull">Cull</button>
+    <button type="button" id="lb-close">Close ×</button>
+  </div>
+  <div class="lb-stage">
+    <video id="lb-video" playsinline controls></video>
+    <p class="lb-meta" id="lb-meta"></p>
+  </div>
+  <button class="lb-nav lb-prev" type="button" id="lb-prev" aria-label="Previous">←</button>
+  <button class="lb-nav lb-next" type="button" id="lb-next" aria-label="Next">→</button>
+</div>
+
+<script src="videos.js"></script>
+<script>
+(function () {
+  "use strict";
+  var VIDEOS = window.VIDEOS || [];
+  var LCULL = "portfolio-video-culled-v1";
+  var culled = {};
+  try { culled = JSON.parse(localStorage.getItem(LCULL) || "{}"); } catch (e) { culled = {}; }
+  var filter = "all", hideCulled = false;
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function dur(s) { s = Math.round(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function srcOf(v) { return "assets/videos/" + v.file; }
+  function posterOf(v) { return "assets/videos/" + v.poster; }
+  function save() { try { localStorage.setItem(LCULL, JSON.stringify(culled)); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); }
+  function folderOf(v) {
+    var parts = (v.source || "").split("/");
+    return parts.length > 1 ? parts.slice(0, -1).join(" / ") : "Selected All";
+  }
+  function match(v) {
+    if (hideCulled && culled[v.id]) return false;
+    if (filter === "kept") return !culled[v.id];
+    if (filter === "culled") return !!culled[v.id];
+    if (filter === "portrait") return (v.ratio || 1.778) < 1;
+    if (filter === "landscape") return (v.ratio || 1.778) >= 1;
+    return true;
+  }
+  function visible() { return VIDEOS.filter(match); }
+
+  var gridEl = document.getElementById("grid");
+  var countEl = document.getElementById("count");
+  var emptyEl = document.getElementById("empty");
+  var io = null;
+
+  function render() {
+    if (io) { io.disconnect(); io = null; }
+    var list = visible();
+    var html = "";
+    list.forEach(function (v) {
+      html += '<div class="tile' + (culled[v.id] ? " culled" : "") + '">' +
+        '<div class="frame" data-id="' + v.id + '" style="aspect-ratio:' + (v.ratio || 1.778) + ' / 1">' +
+          '<video muted loop playsinline preload="metadata" poster="' + posterOf(v) + '" data-src="' + srcOf(v) + '"></video>' +
+          (v.audio ? "" : '<span class="badge off">No sound</span>') +
+          '<button class="cull" type="button" data-id="' + v.id + '">' + (culled[v.id] ? "Culled" : "Cull") + '</button>' +
+          '<span class="playhint">▶ ' + dur(v.duration) + '</span>' +
+        '</div>' +
+        '<div class="meta"><b>' + v.id + '</b> · ' + dur(v.duration) + ' · ' + (v.w || "?") + "×" + (v.h || "?") + '<br>' +
+          esc(folderOf(v)) + ' — ' + esc(v.source.split("/").pop()) + '</div></div>';
+    });
+    gridEl.innerHTML = html;
+    var keptN = VIDEOS.filter(function (v) { return !culled[v.id]; }).length;
+    countEl.textContent = list.length + " shown · " + keptN + " kept of " + VIDEOS.length;
+    emptyEl.hidden = list.length > 0;
+
+    var vids = Array.prototype.slice.call(gridEl.querySelectorAll("video"));
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            if (!en.target.src && en.target.dataset.src) en.target.src = en.target.dataset.src;
+            en.target.play().catch(function () {});
+          } else en.target.pause();
+        });
+      }, { rootMargin: "300px 0px" });
+      vids.forEach(function (v) { io.observe(v); });
+    } else {
+      vids.forEach(function (v) { v.src = v.dataset.src; v.play().catch(function () {}); });
+    }
+  }
+
+  gridEl.addEventListener("click", function (e) {
+    var cullBtn = e.target.closest ? e.target.closest(".cull") : null;
+    if (cullBtn) {
+      var id = cullBtn.getAttribute("data-id");
+      if (culled[id]) delete culled[id]; else culled[id] = 1;
+      save(); render();
+      return;
+    }
+    var frame = e.target.closest ? e.target.closest(".frame") : null;
+    if (frame) openLb(frame.getAttribute("data-id"));
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (b) {
+    b.addEventListener("click", function () {
+      filter = b.getAttribute("data-f");
+      Array.prototype.forEach.call(document.querySelectorAll(".chip"), function (x) {
+        x.setAttribute("aria-pressed", x === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+  var hc = document.getElementById("hide-culled");
+  hc.addEventListener("click", function () {
+    hideCulled = !hideCulled;
+    hc.classList.toggle("on", hideCulled);
+    hc.setAttribute("aria-pressed", hideCulled ? "true" : "false");
+    render();
+  });
+  document.getElementById("export").addEventListener("click", function () {
+    function slim(v) { return { id: v.id, file: v.file, source: v.source, duration: v.duration, w: v.w, h: v.h }; }
+    var payload = {
+      exported: new Date().toISOString(),
+      keptCount: VIDEOS.filter(function (v) { return !culled[v.id]; }).length,
+      culledCount: VIDEOS.filter(function (v) { return !!culled[v.id]; }).length,
+      kept: VIDEOS.filter(function (v) { return !culled[v.id]; }).map(slim),
+      culled: VIDEOS.filter(function (v) { return !!culled[v.id]; }).map(slim)
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "videos-kept.json";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* lightbox player */
+  var lb = document.getElementById("lb"), lbVideo = document.getElementById("lb-video"),
+      lbCount = document.getElementById("lb-count"), lbName = document.getElementById("lb-name"),
+      lbMeta = document.getElementById("lb-meta"), lbCull = document.getElementById("lb-cull");
+  var lbId = null;
+  function lbItem() {
+    for (var i = 0; i < VIDEOS.length; i++) if (VIDEOS[i].id === lbId) return VIDEOS[i];
+    return null;
+  }
+  function renderLb() {
+    var v = lbItem(); if (!v) return;
+    var list = visible(), idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === lbId) { idx = i; break; }
+    lbVideo.src = srcOf(v);
+    lbVideo.poster = posterOf(v);
+    lbVideo.classList.toggle("portrait", (v.ratio || 1.778) < 1);
+    lbName.textContent = v.id + " · " + v.source.split("/").pop();
+    lbCount.textContent = idx >= 0 ? pad(idx + 1) + " / " + pad(list.length) : "";
+    lbMeta.textContent = folderOf(v) + " · " + dur(v.duration) + " · " + (v.w || "?") + "×" + (v.h || "?") +
+      (v.audio ? "" : " · no sound track") + " · original: " + v.source;
+    lbCull.textContent = culled[v.id] ? "Culled — keep it" : "Cull this clip";
+    lbCull.classList.toggle("on", !!culled[v.id]);
+    lbVideo.play().catch(function () {});
+  }
+  function openLb(id) {
+    lbId = id; renderLb();
+    lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    gridEl.querySelectorAll("video").forEach(function (x) { x.pause(); });
+  }
+  function closeLb() {
+    lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load();
+    lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    render();
+  }
+  function stepLb(d) {
+    var list = visible(), idx = -1;
+    for (var i = 0; i < list.length; i++) if (list[i].id === lbId) { idx = i; break; }
+    if (idx < 0 || !list.length) return;
+    lbId = list[(idx + d + list.length) % list.length].id;
+    renderLb();
+  }
+  lbCull.addEventListener("click", function () {
+    if (!lbId) return;
+    if (culled[lbId]) delete culled[lbId]; else culled[lbId] = 1;
+    save(); renderLb();
+  });
+  document.getElementById("lb-close").addEventListener("click", closeLb);
+  document.getElementById("lb-prev").addEventListener("click", function () { stepLb(-1); });
+  document.getElementById("lb-next").addEventListener("click", function () { stepLb(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb();
+    else if (e.key === "ArrowLeft") stepLb(-1);
+    else if (e.key === "ArrowRight") stepLb(1);
+    else if (e.key === "x" || e.key === "X") lbCull.click();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

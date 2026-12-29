@@ -9,8 +9,8 @@ window.LOGOS = [
  },
  {
   "file": "malaki.png",
-  "brand": "Malaki",
-  "group": "venues",
+  "brand": "Malaki — sparkling water",
+  "group": "alcohol",
   "tone": "light",
   "ratio": 1.252
  },

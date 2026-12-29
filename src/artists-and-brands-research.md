@@ -101,3 +101,16 @@ Researched 29 Dec 2026 from @rasaayanmusic tags/grid/reposts + @haustheview, Ins
 - Exact role (shot/edit/both) per hospitality client; Dewar's/Eskedaan role; Rituals Signal role.
 - Shasha Soma correct handle; Qora/Zomaland/Luna follower counts unverified.
 - Any artists/brands from reposts with no tag (e.g. ELLE link) to add links for.
+
+
+## Chirag corrections — 29 Dec 2026 (confirmed by Chirag, supersede ⚠️ flags above)
+- Wax On Wax Off is Sindhi Curry's IP — Chirag has shot for them.
+- GOT IN logo back on (party collective; BLINK/QUICKIE).
+- Maushi ran Satsang every Thursday — Chirag shot those sessions weekly (why he reposts them).
+- Qora is shut — Murphies takes its place on the logos page.
+- Boiler Room Pune: direct client — Chirag covered every artist that day.
+- Direct clients (not just sponsors/tags): Boiler Room, Zomaland, Marriott Bonvoy, Luna.
+- Dev Raiyani is an influencer — Chirag opened for him at High Spirits.
+- ELLE Gourmet featured the cafe, but the photograph in the post was Chirag's.
+- Exact hospitality role: both shot and edit — and he now also consults on content.
+- Luna is the parent brand: Daily (2018) · Tsuki (2022) · Lento (2025), 44 followers verified.

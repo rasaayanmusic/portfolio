@@ -1,5 +1,12 @@
-/* Brand logos — arranged 29 Dec: clients & played venues first, then events, drinks & spirits, media. */
+/* Brand logos — arranged 29 Dec: parent/client venues first (Luna = Daily · Tsuki · Lento), then played venues, events & collectives, drinks & spirits, media. Palette: one paper mat + hairline per tile (logos.html), brand colours untouched inside their own tiles. */
 window.LOGOS = [
+ {
+  "file": "luna.jpg",
+  "brand": "Luna Hospitality — Daily · Tsuki · Lento",
+  "group": "venues",
+  "tone": "dark",
+  "ratio": 1.0
+ },
  {
   "file": "the-daily.png",
   "brand": "The Daily All Day",
@@ -71,6 +78,13 @@ window.LOGOS = [
   "ratio": 1.0
  },
  {
+  "file": "murphies.jpg",
+  "brand": "Murphies",
+  "group": "venues",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
   "file": "wax-on-wax-off.jpg",
   "brand": "Wax On Wax Off",
   "group": "venues",
@@ -115,6 +129,13 @@ window.LOGOS = [
  {
   "file": "brunch-park.jpg",
   "brand": "Brunch Park",
+  "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "got-in.jpg",
+  "brand": "GOT IN",
   "group": "events",
   "tone": "dark",
   "ratio": 1.0
@@ -165,6 +186,13 @@ window.LOGOS = [
   "file": "zomato.png",
   "brand": "Zomaland (Zomato)",
   "group": "events",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "elle-gourmet.jpg",
+  "brand": "ELLE Gourmet India",
+  "group": "media",
   "tone": "dark",
   "ratio": 1.0
  },
@@ -300,12 +328,5 @@ window.LOGOS = [
   "group": "alcohol",
   "tone": "dark",
   "ratio": 1.456
- },
- {
-  "file": "elle-gourmet.jpg",
-  "brand": "ELLE Gourmet India",
-  "group": "media",
-  "tone": "dark",
-  "ratio": 1.0
  }
 ];

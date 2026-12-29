@@ -15,13 +15,6 @@ window.LOGOS = [
   "ratio": 1.252
  },
  {
-  "file": "rhythm-pancakes.png",
-  "brand": "Rhythm Pancakes",
-  "group": "venues",
-  "tone": "light",
-  "ratio": 4.969
- },
- {
   "file": "the-daily.png",
   "brand": "The Daily All Day",
   "group": "venues",
@@ -263,6 +256,13 @@ window.LOGOS = [
   "file": "elle-gourmet.jpg",
   "brand": "ELLE Gourmet India",
   "group": "media",
+  "tone": "dark",
+  "ratio": 1.0
+ },
+ {
+  "file": "high-spirits.jpg",
+  "brand": "High Spirits Cafe",
+  "group": "venues",
   "tone": "dark",
   "ratio": 1.0
  }
